@@ -30,4 +30,15 @@ links:
     url: https://github.com/aitor4000
     same_as: true
     rel_me: true
-# Pendiente: LinkedIn (URL del perfil público).
+# Perfiles externos. same_as alimenta sameAs del JSON-LD; rel_me añade rel="me" al enlace visible.
+links:
+  - network: LinkedIn
+    username: aitorrioja
+    url: https://www.linkedin.com/in/aitorrioja/
+    same_as: true
+    rel_me: true
+  - network: GitHub
+    username: aitor4000
+    url: https://github.com/aitor4000
+    same_as: true
+    rel_me: true
