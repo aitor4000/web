@@ -25,13 +25,6 @@ languages:
   - { code: en, name: { es: "Inglés", en: "English" } }
 # Perfiles externos. same_as alimenta sameAs del JSON-LD; rel_me añade rel="me" al enlace visible.
 links:
-  - network: GitHub
-    username: aitor4000
-    url: https://github.com/aitor4000
-    same_as: true
-    rel_me: true
-# Perfiles externos. same_as alimenta sameAs del JSON-LD; rel_me añade rel="me" al enlace visible.
-links:
   - network: LinkedIn
     username: aitorrioja
     url: https://www.linkedin.com/in/aitorrioja/
