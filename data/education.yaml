@@ -1,6 +1,14 @@
 # Formación. Lista vacía: no se genera sección ni alumniOf.
-# - institution: { es: "...", en: "..." }
-#   title: { es: "...", en: "..." }
-#   start: AAAA
-#   end: AAAA
-[]
+- institution: { es: "ESIC Business & Marketing School", en: "ESIC Business & Marketing School" }
+  title:
+    es: "Máster en Dirección de Comercio Internacional"
+    en: "Master's in International Trade Management"
+  start: 2015
+  end: 2016
+
+- institution:
+    es: "Universidad del País Vasco (UPV/EHU), Facultad de Ciencias Económicas y Empresariales"
+    en: "University of the Basque Country (UPV/EHU), Faculty of Economics and Business"
+  title:
+    es: "Grado en Administración y Dirección de Empresas"
+    en: "Bachelor's degree in Business Administration and Management"
