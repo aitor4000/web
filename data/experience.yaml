@@ -1,6 +1,39 @@
-# Experiencia. Cargo idéntico al de LinkedIn; el empleador se describe, no se nombra.
+# Experiencia. Cargo idéntico al de LinkedIn; el empleador actual se describe, no se nombra.
 # start/end: AAAA-MM. Sin end, el puesto figura como actual. Sin start, no se muestra fecha.
 - role: { es: "Sales Manager", en: "Sales Manager" }
   organization:
     es: "Empresa del sector de la desalación y el tratamiento de aguas industriales"
     en: "Company in the desalination and industrial water treatment sector"
+  start: "2019-09"
+
+- role: { es: "Responsable de ventas (Head of Sales)", en: "Head of Sales" }
+  organization: { es: "Acutronic Robotics", en: "Acutronic Robotics" }
+  start: "2018-10"
+  end: "2019-08"
+
+- role: { es: "Desarrollo de negocio (Business Developer)", en: "Business Developer" }
+  organization: { es: "Acutronic Robotics", en: "Acutronic Robotics" }
+  start: "2017-07"
+  end: "2018-10"
+
+- role: { es: "Responsable del departamento de ventas (Sales Department Manager)", en: "Sales Department Manager" }
+  organization: { es: "Acutronic Robotics", en: "Acutronic Robotics" }
+  start: "2016-11"
+  end: "2018-10"
+
+- role: { es: "Técnico de comercio internacional en prácticas", en: "International trade technician internship" }
+  organization:
+    es: "FUNDIGEX, asociación de exportadores de fundición y maquinaria de fundición"
+    en: "FUNDIGEX - Export Association of Casting, Casting Machinery & Related Products"
+  start: "2016-07"
+  end: "2016-11"
+
+- role: { es: "Contable (Accountant)", en: "Accountant" }
+  organization: { es: "Montelema S.L.", en: "Montelema S.L." }
+  start: "2016-01"
+  end: "2016-07"
+
+- role: { es: "Técnico contable en prácticas", en: "Accounting technician (internship)" }
+  organization: { es: "Moyua Asesores S.L. (Gesfinder)", en: "Moyua Asesores S.L. (Gesfinder)" }
+  start: "2014-10"
+  end: "2015-07"
