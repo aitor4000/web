@@ -22,6 +22,7 @@ knowsAbout:
   - { es: "Ventas B2B", en: "B2B sales" }
 languages:
   - { code: es, name: { es: "Español", en: "Spanish" } }
+  - { code: en, name: { es: "Inglés", en: "English" } }
 # Perfiles externos. same_as alimenta sameAs del JSON-LD; rel_me añade rel="me" al enlace visible.
 links:
   - network: GitHub
