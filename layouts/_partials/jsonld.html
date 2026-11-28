@@ -73,7 +73,7 @@
   {{- $book := dict
     "@type" "Book" "@id" $bookID
     "name" (partial "tr.html" $b.title)
-    "alternativeName" (printf "%s: %s" (partial "tr.html" $b.title) (partial "tr.html" $b.subtitle))
+    "alternateName" (printf "%s: %s" (partial "tr.html" $b.title) (partial "tr.html" $b.subtitle))
     "description" (partial "tr.html" $b.synopsis)
     "url" .Permalink
     "author" (dict "@id" $personID)
