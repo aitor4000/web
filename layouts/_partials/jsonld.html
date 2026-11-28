@@ -80,7 +80,11 @@
     "inLanguage" $b.language
     "datePublished" (printf "%v" $b.date_published)
     "license" $b.license.url
-    "isAccessibleForFree" $b.free -}}
+    "isAccessibleForFree" $b.free
+    "bookFormat" "https://schema.org/EBook"
+    "version" (printf "%v" $b.version) -}}
+  {{- with $b.date_modified -}}{{- $book = merge $book (dict "dateModified" (printf "%v" .)) -}}{{- end -}}
+  {{- with $b.pages -}}{{- $book = merge $book (dict "numberOfPages" .) -}}{{- end -}}
   {{- $media := slice -}}
   {{- range $b.formats -}}
     {{- $m := dict "@type" "MediaObject" "contentUrl" (printf "%s%s" $base .url) "encodingFormat" .mime -}}

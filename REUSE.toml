@@ -11,7 +11,7 @@ SPDX-License-Identifier = "MIT"
 
 # Contenido, datos y documentación: CC BY 4.0.
 [[annotations]]
-path = ["data/**", "content/**", "static/img/**", "README.md", "CONTEXT.md"]
+path = ["data/**", "content/**", "static/img/**", "static/agente-colector/**", "README.md", "CONTEXT.md"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Aitor Rioja"
 SPDX-License-Identifier = "CC-BY-4.0"
@@ -20,5 +20,5 @@ SPDX-License-Identifier = "CC-BY-4.0"
 [[annotations]]
 path = "static/libro/**"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2025 Aitor Rioja"
+SPDX-FileCopyrightText = "2025-2026 Aitor Rioja"
 SPDX-License-Identifier = "CC-BY-NC-4.0"

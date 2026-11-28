@@ -4,8 +4,10 @@ subtitle:
   es: "Una guía práctica para el uso de asistentes de IA"
   en: "A practical guide to using AI assistants"
 language: es
-version: "1.0"
+version: "2.1"
 date_published: "2025-10"
+date_modified: "2026-11"   # fecha de la versión actual
+pages: 68
 free: true
 license:
   name: "CC BY-NC 4.0"
@@ -15,28 +17,27 @@ synopsis:
   en: "Practical guide to prompting general-purpose AI assistants. Each lesson introduces a principle, shows it with an example and sets a practical task with a review prompt. It includes a foreword on the main assistants, a glossary and a ten-item final test. The text is in Spanish."
 lessons:
   - { n: 0, es: "Introducción al libro", en: "Introduction to the book" }
-  - { n: 1, es: "Principio de especificidad", en: "The specificity principle" }
-  - { n: 2, es: "Rol y contexto", en: "Role and context" }
-  - { n: 3, es: "Estructura de un buen prompt", en: "Structure of a good prompt" }
-  - { n: 4, es: "Creatividad y estilo", en: "Creativity and style" }
-  - { n: 5, es: "Iteración controlada", en: "Controlled iteration" }
-  - { n: 6, es: "Modularidad y control", en: "Modularity and control" }
-  - { n: 7, es: "Flexibilidad en tiempo real", en: "Real-time flexibility" }
-  - { n: 8, es: "Ejercicios temáticos", en: "Thematic exercises" }
-  - { n: 9, es: "Flujo conversacional guiado", en: "Guided conversational flow" }
-  - { n: 10, es: "Pensamiento estratégico", en: "Strategic thinking" }
-  - { n: 11, es: "Multipropósito", en: "Multipurpose prompts" }
-  - { n: 12, es: "Iteración estructurada", en: "Structured iteration" }
-  - { n: 13, es: "Visualización estructural", en: "Structural visualisation" }
-  - { n: 14, es: "Sistemas reflexivos", en: "Reflective systems" }
-  - { n: 15, es: "Adaptación contextual", en: "Contextual adaptation" }
-  - { n: 16, es: "Implementación técnica", en: "Technical implementation" }
-  - { n: 17, es: "Evaluación y refinamiento iterativo", en: "Evaluation and iterative refinement" }
-  - { n: 18, es: "Prompt multiplano-anidado", en: "Multi-layer nested prompts" }
-# Formatos descargables. Vacío hasta que exista el PDF definitivo en static/libro/ (Fase 3).
-# - format: PDF
-#   mime: application/pdf
-#   url: /libro/aitor-rioja-charlando-con-la-ia.pdf
-#   size: "6,4 MB"        # texto mostrado
-#   size_bytes: 6660343   # para JSON-LD
-formats: []
+  - { n: 1, es: "Anatomía de un buen prompt", en: "Anatomy of a good prompt" }
+  - { n: 2, es: "Creatividad y estilo", en: "Creativity and style" }
+  - { n: 3, es: "Iteración controlada", en: "Controlled iteration" }
+  - { n: 4, es: "Modularidad y control", en: "Modularity and control" }
+  - { n: 5, es: "Flexibilidad en tiempo real", en: "Real-time flexibility" }
+  - { n: 6, es: "Ejercicios temáticos", en: "Thematic exercises" }
+  - { n: 7, es: "Flujo conversacional guiado", en: "Guided conversational flow" }
+  - { n: 8, es: "Pensamiento estratégico", en: "Strategic thinking" }
+  - { n: 9, es: "Multipropósito", en: "Multipurpose prompts" }
+  - { n: 10, es: "Iteración estructurada", en: "Structured iteration" }
+  - { n: 11, es: "Visualización estructural", en: "Structural visualisation" }
+  - { n: 12, es: "Sistemas reflexivos", en: "Reflective systems" }
+  - { n: 13, es: "Adaptación contextual", en: "Contextual adaptation" }
+  - { n: 14, es: "Implementación técnica", en: "Technical implementation" }
+  - { n: 15, es: "Evaluación y refinamiento iterativo", en: "Evaluation and iterative refinement" }
+  - { n: 16, es: "Prompt multiplano-anidado", en: "Multi-layer nested prompts" }
+  - { n: 17, es: "Errores comunes y antipatrones", en: "Common mistakes and anti-patterns" }
+# Formatos descargables. URL estable entre versiones: se sustituye el archivo, no se cambia el nombre.
+formats:
+  - format: PDF
+    mime: application/pdf
+    url: /libro/aitor-rioja-charlando-con-la-ia.pdf
+    size: "1,1 MB"         # texto mostrado
+    size_bytes: 1141589    # para JSON-LD

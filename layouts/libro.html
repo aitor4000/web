@@ -10,6 +10,8 @@
     <dt>{{ i18n "language" }}</dt><dd>{{ range hugo.Data.profile.languages }}{{ if eq .code $b.language }}{{ partial "tr.html" .name }}{{ end }}{{ end }}</dd>
     <dt>{{ i18n "version" }}</dt><dd>{{ $b.version }}</dd>
     <dt>{{ i18n "published" }}</dt><dd><time datetime="{{ $b.date_published }}">{{ partial "datefmt.html" $b.date_published }}</time></dd>
+    {{ with $b.date_modified }}<dt>{{ i18n "updated" }}</dt><dd><time datetime="{{ . }}">{{ partial "datefmt.html" . }}</time></dd>{{ end }}
+    {{ with $b.pages }}<dt>{{ i18n "pages" }}</dt><dd>{{ . }}</dd>{{ end }}
     <dt>{{ i18n "license" }}</dt><dd><a rel="license" href="{{ $b.license.url }}">{{ $b.license.name }}</a></dd>
     <dt>{{ i18n "price" }}</dt><dd>{{ if $b.free }}{{ i18n "free" }}{{ end }}</dd>
   </dl>
