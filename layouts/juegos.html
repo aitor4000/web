@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{- $d := hugo.Data.games -}}
+{{- $s := $d.series -}}
+{{- $featured := where $d.games "featured" true -}}
+{{- $rest := sort (where $d.games "featured" "!=" true) "order" -}}
+{{- $shelf := $featured | append $rest -}}
+{{- $byOrder := sort $d.games "order" -}}
+<h1>{{ .Title }}</h1>
+<p class="lead">{{ i18n "gamesLead" }}</p>
+
+<section class="arcade" aria-labelledby="h-series">
+  <h2 id="h-series" class="arcade-title">{{ $s.name }}</h2>
+  <p class="arcade-intro">{{ partial "tr.html" $s.summary }}</p>
+
+  {{- /* Estantería: el destacado en 16:9 y el resto en portada vertical 2:3. Desplazamiento horizontal con scroll-snap, sin JavaScript. */}}
+  <ul class="shelf" aria-label="{{ i18n "gamesShelf" }}">
+    {{ range $i, $g := $shelf }}
+    {{- $wide := and $g.featured $g.cover_wide -}}
+    <li class="cap{{ if $wide }} cap-featured{{ end }}">
+      <a href="{{ $g.url }}">
+        <span class="cap-art">
+          {{ with $g.badge }}<span class="badge">{{ partial "tr.html" . }}</span>{{ end }}
+          {{ if $wide }}
+          <img src="{{ $g.cover_wide }}" width="960" height="540" alt="{{ partial "tr.html" $g.cover_wide_alt }}"{{ if gt $i 0 }} loading="lazy"{{ end }} decoding="async">
+          {{ else }}
+          <img src="{{ $g.cover }}" width="480" height="720" alt="{{ partial "tr.html" $g.cover_alt }}"{{ if gt $i 3 }} loading="lazy"{{ end }} decoding="async">
+          {{ end }}
+        </span>
+        <span class="cap-name">{{ $g.name }}</span>
+      </a>
+      {{ if $wide }}<p class="cap-meta"><span aria-hidden="true">▶</span> {{ partial "tr.html" $g.stage }} · {{ partial "tr.html" $g.genre }}</p>{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+
+  <h3 class="pill" id="h-sheets">{{ i18n "gamesSheets" }}</h3>
+  <ol class="sheets" aria-labelledby="h-sheets">
+    {{ range $byOrder }}
+    <li>
+      <article id="{{ .id }}" class="sheet">
+        <p class="kicker">{{ partial "tr.html" .stage }}</p>
+        <div class="sheet-body">
+          <h4><a href="{{ .url }}">{{ .name }}</a></h4>
+          {{ with .subtitle }}<p class="sheet-sub">{{ partial "tr.html" . }}</p>{{ end }}
+          <p>{{ partial "tr.html" .summary }}</p>
+          <dl>
+            <dt>{{ i18n "gamesGenre" }}</dt><dd>{{ partial "tr.html" .genre }}</dd>
+            <dt>{{ i18n "gamesControls" }}</dt><dd>{{ partial "tr.html" .controls }}</dd>
+            <dt>{{ i18n "gamesPlatform" }}</dt><dd>{{ i18n "gamesPlatformWeb" }}</dd>
+            <dt>{{ i18n "gamesLanguage" }}</dt><dd>{{ i18n "gamesLanguageEn" }}</dd>
+          </dl>
+          <p class="play"><a class="btn" href="{{ .url }}">{{ i18n "gamesPlay" }}<span class="vh">: {{ .name }}</span></a></p>
+        </div>
+      </article>
+    </li>
+    {{ end }}
+  </ol>
+
+  <p class="arcade-note">{{ i18n "gamesNote" }}{{ with $s.milestone }}{{ with site.GetPage "hitos" }} <a href="{{ .RelPermalink }}#{{ $s.milestone }}">{{ i18n "gamesMilestone" }}</a>.{{ end }}{{ end }}</p>
+</section>
+{{ end }}

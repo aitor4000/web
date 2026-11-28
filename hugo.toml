@@ -57,6 +57,10 @@ disableKinds = ["taxonomy", "term"]
     name = "Libro"
     pageRef = "/libro"
     weight = 30
+  [[languages.es.menus.main]]
+    name = "Juegos"
+    pageRef = "/juegos"
+    weight = 40
 
 [languages.en]
   label = "English"
@@ -75,3 +79,7 @@ disableKinds = ["taxonomy", "term"]
     name = "Book"
     pageRef = "/libro"
     weight = 30
+  [[languages.en.menus.main]]
+    name = "Games"
+    pageRef = "/juegos"
+    weight = 40

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Milestones by Aitor Rioja</title>
+    <link>http://localhost:1313/en/milestones/</link>
+    <description>Milestones and achievements of Aitor Rioja in artificial intelligence, with verifiable evidence.</description>
+    <language>en</language>
+    <atom:link href="http://localhost:1313/en/milestones/index.xml" rel="self" type="application/rss+xml"/>
+    
+    
+    <item>
+      <title>Water Wars: educational game series on water treatment</title>
+      <link>http://localhost:1313/en/milestones/#2026-07-water-wars</link>
+      <guid isPermaLink="true">http://localhost:1313/en/milestones/#2026-07-water-wars</guid>
+      <pubDate>Wed, 01 Jul 2026 00:00:00 &#43;0000</pubDate>
+      <description>Four browser games on pretreatment, ultrafiltration, membrane chemistry and UV disinfection, used as B2B sales content on LinkedIn. Game design, scripting and iteration by Aitor Rioja; code generated with Claude. Episodes: Pretreatment, UF Under Siege (waterwarsuf.netlify.app), Chemical Quest (waterwarschemical.netlify.app) and UV Strike (waterwarsuvstrike.netlify.app).</description>
+    </item>
+    
+    
+    <item>
+      <title>Publication of the book “Charlando con la IA”</title>
+      <link>http://localhost:1313/en/milestones/#2025-10-libro-charlando-con-la-ia</link>
+      <guid isPermaLink="true">http://localhost:1313/en/milestones/#2025-10-libro-charlando-con-la-ia</guid>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 &#43;0000</pubDate>
+      <description>Practical guide to prompting in Spanish, free to download under a CC BY-NC 4.0 licence. It includes 18 lessons with exercises, a glossary and a final test.</description>
+    </item>
+    
+  </channel>
+</rss>

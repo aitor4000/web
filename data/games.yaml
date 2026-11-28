@@ -1,0 +1,82 @@
+# Juegos de navegador (serie Water Wars). Alimenta /juegos/, /en/games/ y el JSON-LD de esa página.
+# Orden de la estantería: el destacado (featured: true) primero; el resto, por el campo order.
+# order sigue la etapa del tren de tratamiento, no la fecha.
+# url: dónde se juega. Si se migra un juego al repo, poner la ruta local (/juegos/<slug>/).
+# cover: portada vertical 2:3 (480x720). cover_wide: 16:9 (960x540), solo la usa el destacado.
+# badge: etiqueta opcional sobre la portada. date: AAAA, AAAA-MM o AAAA-MM-DD; omitir si no se conoce.
+series:
+  id: water-wars
+  name: "Water Wars"
+  summary:
+    es: "Serie de cuatro juegos de navegador sobre tratamiento de agua: pretratamiento, ultrafiltración, química de membranas y desinfección UV. Diseño, guion e iteración de Aitor Rioja; código generado con Claude. Cada juego es un único archivo HTML sin dependencias externas."
+    en: "Series of four browser games on water treatment: pretreatment, ultrafiltration, membrane chemistry and UV disinfection. Game design, scripting and iteration by Aitor Rioja; code generated with Claude. Each game is a single HTML file with no external dependencies."
+  milestone: 2026-07-water-wars
+
+games:
+  - id: pretreatment
+    order: 1
+    name: "Water Wars: Pretreatment"
+    subtitle: { es: "Episodio 1: The SDI Menace", en: "Episode 1: The SDI Menace" }
+    stage: { es: "Pretratamiento", en: "Pretreatment" }
+    genre: { es: "Acción y plataformas 2D", en: "2D run and gun" }
+    summary:
+      es: "Un sheriff con forma de filtro de cartucho defiende los bastidores de ósmosis inversa de sólidos en suspensión, limo, coloides, biopelícula, algas y materia orgánica. La salud es la presión diferencial del cartucho: a 2,5 bar se acaba la partida. El jefe final es el ensuciamiento de membrana y su barra mide el SDI, que hay que bajar de 3,0."
+      en: "A cartridge-filter sheriff defends the reverse osmosis racks from suspended solids, silt, colloids, biofilm, algae and organic matter. Health is the cartridge differential pressure: at 2.5 bar the run ends. The final boss is membrane fouling, and its bar measures SDI, which must drop below 3.0."
+    controls: { es: "Teclado o controles táctiles", en: "Keyboard or touch controls" }
+    url: https://waterwarspretreatment.netlify.app/
+    cover: /img/juegos/pretreatment.webp
+    cover_alt:
+      es: "Portada pixel art: el sheriff filtro de cartucho dispara a varios contaminantes en un desierto al atardecer."
+      en: "Pixel art cover: the cartridge-filter sheriff shoots at several contaminants in a desert at sunset."
+
+  - id: uf-under-siege
+    order: 2
+    name: "Water Wars: UF Under Siege"
+    stage: { es: "Ultrafiltración", en: "Ultrafiltration" }
+    genre: { es: "Disparos en primera persona, estilo retro", en: "Retro first-person shooter" }
+    summary:
+      es: "Disparos en primera persona con motor de raycasting en una planta de ultrafiltración. Fibras, algas, limo, restos y materia orgánica avanzan hacia los bastidores de UF; el jugador los atrapa con un filtro autolimpiante, lanza contralavados y gasta cartuchos en mejoras o en ciclos de limpieza CIP. Campaña de cuatro oleadas con jefe final y modo infinito."
+      en: "Raycasting first-person shooter set in an ultrafiltration plant. Fibres, algae, silt, debris and organic matter advance on the UF racks; the player traps them with a self-cleaning filter, triggers backwashes and spends cartridges on upgrades or CIP cleaning cycles. Four-wave campaign with a final boss, plus an endless mode."
+    controls: { es: "Teclado y ratón (sin controles táctiles)", en: "Keyboard and mouse (no touch controls)" }
+    url: https://waterwarsuf.netlify.app/
+    cover: /img/juegos/uf-under-siege.webp
+    cover_alt:
+      es: "Portada: vista en primera persona de un pasillo de planta con manómetros, dos contaminantes y el cañón filtro rojo en primer plano."
+      en: "Cover: first-person view of a plant corridor with pressure gauges, two contaminants and the red filter cannon in the foreground."
+
+  - id: chemical-quest
+    order: 3
+    name: "Water Wars: Chemical Quest"
+    subtitle: { es: "Membrane Defense, versión incrustaciones", en: "Membrane Defense, scale version" }
+    stage: { es: "Química de membranas", en: "Membrane chemistry" }
+    genre: { es: "Estrategia por turnos", en: "Turn-based strategy" }
+    summary:
+      es: "Seis encuentros por turnos contra incrustaciones de carbonato cálcico, sulfato cálcico y sílice, biopelícula y lodo orgánico. Antes de elegir el producto químico, el jugador puede analizar el agua de alimentación e inspeccionar la membrana; cada diagnóstico cuesta un turno. Un error daña la membrana, sube la presión diferencial y reduce el caudal de permeado."
+      en: "Six turn-based encounters against calcium carbonate, calcium sulphate and silica scale, biofilm and organic sludge. Before choosing a chemical, the player can analyse the feed water and inspect the membrane; each diagnosis costs a turn. A wrong choice damages the membrane, raises differential pressure and cuts permeate flow."
+    controls: { es: "Ratón, táctil o teclado", en: "Mouse, touch or keyboard" }
+    url: https://waterwarschemical.netlify.app/
+    cover: /img/juegos/chemical-quest.webp
+    cover_alt:
+      es: "Portada ilustrada: un químico con bata y un informe de análisis de agua junto a un monstruo de cristales de carbonato cálcico."
+      en: "Illustrated cover: a chemist in a lab coat holding a water analysis report next to a calcium carbonate crystal monster."
+
+  - id: uv-strike
+    order: 4
+    featured: true
+    badge: { es: "Último", en: "Latest" }
+    name: "Water Wars: UV Strike"
+    stage: { es: "Desinfección UV", en: "UV disinfection" }
+    genre: { es: "Arcade de naves vertical", en: "Vertical arcade shooter" }
+    summary:
+      es: "Un reactor UV convertido en nave irradia bacterias, virus y protozoos hasta alcanzar la dosis de inactivación de cada uno. La transmitancia UV, los picos de caudal, el ensuciamiento de la camisa de cuarzo, la pérdida de potencia de la lámpara y los sólidos en suspensión alteran la dosis. El jefe final es Cryptosporidium, resistente al cloro. Al terminar, un informe resume el proceso."
+      en: "A UV reactor turned spaceship irradiates bacteria, viruses and protozoa until each one reaches its inactivation dose. UV transmittance, flow spikes, quartz sleeve fouling, lamp derating and suspended solids all change the dose. The final boss is chlorine-resistant Cryptosporidium. A process report closes each run."
+    controls: { es: "Teclado o controles táctiles", en: "Keyboard or touch controls" }
+    url: https://waterwarsuvstrike.netlify.app/
+    cover: /img/juegos/uv-strike.webp
+    cover_wide: /img/juegos/uv-strike-wide.webp
+    cover_alt:
+      es: "Portada ilustrada: una nave con forma de reactor UV dispara un haz violeta contra microorganismos en una planta de tratamiento."
+      en: "Illustrated cover: a UV-reactor spaceship fires a violet beam at microorganisms inside a treatment plant."
+    cover_wide_alt:
+      es: "Logotipo de Water Wars: UV Strike sobre una planta de tratamiento, con el lema «Stop the replication. Protect the flow.»"
+      en: "Water Wars: UV Strike logo over a treatment plant, with the tagline “Stop the replication. Protect the flow.”"

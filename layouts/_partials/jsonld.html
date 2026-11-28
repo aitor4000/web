@@ -92,4 +92,41 @@
   {{- $graph = slice $website $person $page $book -}}
 {{- end -}}
 
+{{- if eq .Layout "juegos" -}}
+  {{- $d := hugo.Data.games -}}
+  {{- $seriesID := printf "%s/juegos/#%s" $base $d.series.id -}}
+  {{- $parts := slice -}}
+  {{- $games := slice -}}
+  {{- range sort $d.games "order" -}}
+    {{- $gid := printf "%s/juegos/#%s" $base .id -}}
+    {{- $parts = $parts | append (dict "@id" $gid) -}}
+    {{- $g := dict
+      "@type" "VideoGame" "@id" $gid
+      "name" .name
+      "description" (partial "tr.html" .summary)
+      "url" .url
+      "image" (printf "%s%s" $base .cover)
+      "genre" (partial "tr.html" .genre)
+      "gamePlatform" "Web browser"
+      "applicationCategory" "GameApplication"
+      "operatingSystem" "Any (web browser)"
+      "playMode" "SinglePlayer"
+      "inLanguage" "en"
+      "isAccessibleForFree" true
+      "author" (dict "@id" $personID)
+      "isPartOf" (dict "@id" $seriesID) -}}
+    {{- with .date -}}{{- $g = merge $g (dict "datePublished" (printf "%v" .)) -}}{{- end -}}
+    {{- $games = $games | append $g -}}
+  {{- end -}}
+  {{- $series := dict
+    "@type" "VideoGameSeries" "@id" $seriesID
+    "name" $d.series.name
+    "description" (partial "tr.html" $d.series.summary)
+    "url" .Permalink
+    "author" (dict "@id" $personID)
+    "hasPart" $parts -}}
+  {{- $page = merge $page (dict "mainEntity" (dict "@id" $seriesID)) -}}
+  {{- $graph = (slice $website $person $page $series) | append $games -}}
+{{- end -}}
+
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

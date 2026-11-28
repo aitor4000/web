@@ -31,3 +31,4 @@
 <meta name="twitter:card" content="summary_large_image">
 {{ partial "jsonld.html" . }}
 {{ $css := resources.Get "css/main.css" | minify }}<style>{{ $css.Content | safeCSS }}</style>
+{{ if eq .Layout "juegos" }}{{ with resources.Get "css/juegos.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}{{ end }}
