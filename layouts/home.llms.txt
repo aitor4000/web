@@ -1,18 +1,42 @@
 {{- $p := hugo.Data.profile -}}
+{{- $h := hugo.Data.home -}}
 {{- $b := hugo.Data.book -}}
+{{- $es := eq site.Language.Lang "es" -}}
 # {{ $p.name }}
 
-> {{ partial "tr.html" $p.headline }}
+> {{ partial "tr.html" $p.summary }}
 
 {{ partial "tr.html" $p.bio }}
 
-{{ if eq site.Language.Lang "es" }}## Secciones{{ else }}## Sections{{ end }}
+## {{ partial "tr.html" $h.proofs.title }}
+
+{{ range $it := $h.proofs.items -}}
+{{- with site.GetPage $it.link.page -}}
+- [{{ partial "tr.html" $it.title }}]({{ .Permalink }}): {{ partial "tr.html" $it.text }}
+{{ end -}}
+{{- end -}}
+{{- range $b.formats -}}
+- [{{ partial "tr.html" $b.title }} ({{ .format }}, {{ .size }})]({{ printf "%s%s" (strings.TrimSuffix "/" site.BaseURL) .url }}): {{ if $es }}descarga directa del libro, licencia {{ $b.license.name }}.{{ else }}direct download of the book (in Spanish), {{ $b.license.name }} licence.{{ end }}
+{{ end }}
+## {{ partial "tr.html" $h.talks.title }}
+
+{{ partial "tr.html" $h.talks.intro }}
+
+{{ range $h.talks.topics }}- {{ partial "tr.html" . }}
+{{ end }}
+{{ i18n "contact" }}: {{ $p.email }}
+
+## {{ if $es }}Secciones{{ else }}Sections{{ end }}
 
 {{ range site.Menus.main -}}
-- [{{ .Name }}]({{ .Page.Permalink }})
+- [{{ .Name }}]({{ .Page.Permalink }}): {{ .Page.Description }}
 {{ end -}}
-- [JSON Resume]({{ (site.Home.OutputFormats.Get "resume").Permalink }})
-{{ with site.GetPage "hitos" }}{{ with .OutputFormats.Get "rss" }}- [{{ i18n "feedTitle" }}]({{ .Permalink }})
+- [JSON Resume]({{ (site.Home.OutputFormats.Get "resume").Permalink }}): {{ if $es }}trayectoria en formato JSON Resume.{{ else }}career in JSON Resume format.{{ end }}
+{{ with site.GetPage "hitos" }}{{ with .OutputFormats.Get "rss" }}- [{{ i18n "feedTitle" }}]({{ .Permalink }}): RSS.
 {{ end }}{{ end }}
+## {{ partial "tr.html" $h.faq.title }}
+{{ range $h.faq.items }}
+### {{ partial "tr.html" .q }}
 
-{{ i18n "contact" }}: {{ $p.email }}
+{{ partial "tr.html" .a }}
+{{ end -}}

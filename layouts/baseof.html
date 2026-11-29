@@ -15,7 +15,7 @@
     </ul>
   </nav>
   <nav class="lang" aria-label="{{ i18n "langNav" }}">
-    {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ .Language.Label }}</a>{{ end }}
+    {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" title="{{ .Language.Label }}">{{ upper .Language.Lang }}</a>{{ end }}
   </nav>
 </header>
 <main id="main">

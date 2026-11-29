@@ -14,6 +14,8 @@
   "email" (printf "mailto:%s" $p.email)
   "address" (dict "@type" "PostalAddress" "addressLocality" $p.location.city "addressCountry" $p.location.country) -}}
 
+{{- with $p.disambiguating -}}{{- $person = merge $person (dict "disambiguatingDescription" (partial "tr.html" .)) -}}{{- end -}}
+
 {{- $ka := slice -}}
 {{- range $p.knowsAbout -}}{{- $ka = $ka | append (partial "tr.html" .) -}}{{- end -}}
 {{- with $ka -}}{{- $person = merge $person (dict "knowsAbout" .) -}}{{- end -}}
@@ -66,6 +68,18 @@
 {{- end -}}
 
 {{- $graph := slice $website $person $page -}}
+
+{{- /* Portada: las obras principales, con los mismos @id que en /libro/ y /juegos/, para que quien lea solo la portada las reciba. */ -}}
+{{- if .IsHome -}}
+  {{- $page = merge $page (dict "description" (partial "tr.html" $p.summary)) -}}
+  {{- $bk := hugo.Data.book -}}
+  {{- $bkNode := dict "@type" "Book" "@id" (printf "%s/libro/#book" $base) "name" (partial "tr.html" $bk.title) "author" (dict "@id" $personID) "inLanguage" $bk.language "isAccessibleForFree" $bk.free "license" $bk.license.url -}}
+  {{- with site.GetPage "libro" -}}{{- $bkNode = merge $bkNode (dict "url" .Permalink) -}}{{- end -}}
+  {{- $gs := hugo.Data.games.series -}}
+  {{- $gsNode := dict "@type" "VideoGameSeries" "@id" (printf "%s/juegos/#%s" $base $gs.id) "name" $gs.name "description" (partial "tr.html" $gs.summary) "author" (dict "@id" $personID) -}}
+  {{- with site.GetPage "juegos" -}}{{- $gsNode = merge $gsNode (dict "url" .Permalink) -}}{{- end -}}
+  {{- $graph = slice $website $person $page $bkNode $gsNode -}}
+{{- end -}}
 
 {{- if eq .Layout "libro" -}}
   {{- $b := hugo.Data.book -}}

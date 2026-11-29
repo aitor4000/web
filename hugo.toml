@@ -46,7 +46,7 @@ disableKinds = ["taxonomy", "term"]
   weight = 1
   contentDir = "content/es"
   [[languages.es.menus.main]]
-    name = "CV"
+    name = "Trayectoria"
     pageRef = "/cv"
     weight = 10
   [[languages.es.menus.main]]
@@ -68,7 +68,7 @@ disableKinds = ["taxonomy", "term"]
   weight = 2
   contentDir = "content/en"
   [[languages.en.menus.main]]
-    name = "CV"
+    name = "Career"
     pageRef = "/cv"
     weight = 10
   [[languages.en.menus.main]]

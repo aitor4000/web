@@ -1,25 +1,78 @@
 {{ define "main" }}
-{{ $p := hugo.Data.profile }}
-<article class="h-card profile">
-  <h1 class="p-name">{{ $p.name }}</h1>
-  <p class="headline p-note">{{ partial "tr.html" $p.headline }}</p>
-  <p class="bio">{{ partial "tr.html" $p.bio }}</p>
-  <ul class="facts">
-    <li><span class="p-locality">{{ $p.location.city }}</span></li>
-    <li><a class="u-url u-uid" href="{{ site.Home.Permalink }}">aitorrioja.com</a></li>
-    <li><a class="u-email" href="mailto:{{ $p.email }}">{{ $p.email }}</a></li>
-    {{ range $p.links }}<li><a class="u-url"{{ if .rel_me }} rel="me"{{ end }} href="{{ .url }}">{{ .network }}</a></li>
+{{- $p := hugo.Data.profile -}}
+{{- $h := hugo.Data.home -}}
+{{- $nGames := len hugo.Data.games.games -}}
+{{- $nLessons := len (where hugo.Data.book.lessons "n" "gt" 0) -}}
+{{- $mailto := printf "mailto:%s?subject=%s" $p.email (replace (partial "tr.html" $h.cta.subject | urlquery) "+" "%20") -}}
+<div class="h-card">
+<data class="u-url u-uid" value="{{ site.Home.Permalink }}"></data><data class="p-locality" value="{{ $p.location.city }}"></data>
+
+<section class="hero" aria-labelledby="h-name">
+  <div class="hero-top">
+    <div>
+      <p class="px">{{ partial "tr.html" $h.label }}</p>
+      <h1 id="h-name" class="p-name">{{ $p.name }}</h1>
+    </div>
+    {{ partial "drop.html" 56 }}
+  </div>
+  <p class="lead p-note">{{ partial "tr.html" $p.headline }}</p>
+  <p class="sub">{{ partial "tr.html" $h.sub }}</p>
+  <p><a class="btn-cta" href="{{ $mailto }}">{{ partial "tr.html" $h.cta.button }}</a></p>
+  <p class="cta-note">{{ partial "tr.html" $h.cta.note }} <a class="u-email" href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
+  <ul class="scoreboard" aria-label="{{ partial "tr.html" $h.scoreboard.aria }}">
+    <li><b>{{ $nGames }}</b><span>{{ partial "tr.html" $h.scoreboard.games }}</span></li>
+    <li><b>{{ $nLessons }}</b><span>{{ partial "tr.html" $h.scoreboard.lessons }}</span></li>
+    <li><b>{{ $h.scoreboard.since }}</b><span>{{ partial "tr.html" $h.scoreboard.since_label }}</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-why">
+  <h2 id="h-why">{{ partial "tr.html" $h.why.title }}</h2>
+  <p>{{ partial "tr.html" $h.why.text | markdownify }}</p>
+</section>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">{{ partial "tr.html" $h.how.title }}</h2>
+  <p>{{ partial "tr.html" $h.how.text | markdownify }}</p>
+</section>
+
+<section aria-labelledby="h-proofs">
+  <h2 id="h-proofs">{{ partial "tr.html" $h.proofs.title }}</h2>
+  <ul class="panels">
+    {{- range $it := $h.proofs.items }}
+    {{- $label := partial "tr.html" .label -}}
+    {{- if eq .count "games" }}{{ $label = printf $label $nGames }}{{ else if eq .count "lessons" }}{{ $label = printf $label $nLessons }}{{ end }}
+    <li class="panel" id="{{ .id }}">
+      <div class="panel-top">
+        {{ if .drop }}{{ partial "drop.html" 40 }}{{ end }}
+        <div><p class="px">{{ $label }}</p><h3>{{ partial "tr.html" .title }}</h3></div>
+      </div>
+      <p>{{ partial "tr.html" .text }}</p>
+      {{ with site.GetPage $it.link.page }}<p><a href="{{ .RelPermalink }}">{{ partial "tr.html" $it.link.text }}</a></p>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+
+<section aria-labelledby="h-talks">
+  <h2 id="h-talks">{{ partial "tr.html" $h.talks.title }}</h2>
+  <p>{{ partial "tr.html" $h.talks.intro }}</p>
+  <ul class="topics">
+    {{ range $h.talks.topics }}<li>{{ partial "tr.html" . }}</li>
     {{ end }}
   </ul>
-</article>
-
-{{ $b := hugo.Data.book }}
-<section aria-labelledby="h-libro">
-  <h2 id="h-libro">{{ i18n "bookFeature" }}</h2>
-  <p><cite>{{ partial "tr.html" $b.title }}</cite>. {{ partial "tr.html" $b.subtitle }}.</p>
-  <p>{{ partial "tr.html" $b.synopsis }}</p>
-  <p><a href="{{ with site.GetPage "libro" }}{{ .RelPermalink }}{{ end }}">{{ i18n "bookMore" }}</a></p>
+  <p><a class="btn-cta" href="{{ $mailto }}">{{ partial "tr.html" $h.cta.button }}</a></p>
+  <p class="cta-note">{{ partial "tr.html" $h.cta.note }} <a href="mailto:{{ $p.email }}">{{ $p.email }}</a>. {{ partial "tr.html" $h.talks.also }} {{ range $i, $l := $p.links }}{{ if $i }} · {{ end }}<a class="u-url"{{ if $l.rel_me }} rel="me"{{ end }} href="{{ $l.url }}">{{ $l.network }}</a>{{ end }}.</p>
 </section>
+
+<section class="faq" aria-labelledby="h-faq">
+  <h2 id="h-faq">{{ partial "tr.html" $h.faq.title }}</h2>
+  {{ range $h.faq.items }}
+  <h3>{{ partial "tr.html" .q }}</h3>
+  <p>{{ partial "tr.html" .a | markdownify }}</p>
+  {{ end }}
+</section>
+</div>
 
 {{ with sort hugo.Data.milestones "date" "desc" }}
 <section aria-labelledby="h-hitos">
@@ -28,8 +81,7 @@
     {{ range first 3 . }}
     <li>
       <time datetime="{{ .date }}">{{ partial "datefmt.html" .date }}</time>
-      <strong>{{ partial "tr.html" .title }}</strong>
-      <span>{{ partial "tr.html" .summary }}</span>
+      <a href="{{ with site.GetPage "hitos" }}{{ .RelPermalink }}{{ end }}#{{ .id }}">{{ partial "tr.html" .title }}</a>
     </li>
     {{ end }}
   </ul>

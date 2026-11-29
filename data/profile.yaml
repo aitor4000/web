@@ -6,20 +6,35 @@ email: contact@aitorrioja.com
 location:
   city: Bilbao
   country: ES
+# Etiqueta corta de posicionamiento: <title> y og:title de la portada, y basics.label de resume.json.
+tagline:
+  es: "IA aplicada a la venta técnica B2B"
+  en: "AI applied to technical B2B sales"
+# Entradilla de la portada, con sujeto explícito para que se pueda citar sola.
 headline:
-  es: "Prompting y uso aplicado de asistentes de IA. Autor de «Charlando con la IA». Sales Manager en desalación y tratamiento de aguas industriales."
-  en: "Prompting and applied use of AI assistants. Author of “Charlando con la IA”. Sales Manager in desalination and industrial water treatment."
+  es: "Aitor Rioja aplica la IA a la venta técnica B2B en sectores industriales."
+  en: "Aitor Rioja applies AI to technical B2B sales in industrial sectors."
+# Resumen corto (meta description, og:description y cita de llms.txt). Menos de 160 caracteres.
+summary:
+  es: "Aitor Rioja aplica la IA a la venta técnica B2B en sectores industriales: material técnico que el comprador explora por su cuenta. Bilbao."
+  en: "Aitor Rioja applies AI to technical B2B sales in industrial sectors: technical material that buyers explore on their own. Bilbao, Spain."
+# Biografía completa: Person.description, resume.json y llms.txt.
 bio:
-  es: "Aitor Rioja es autor de «Charlando con la IA», una guía práctica de 17 lecciones sobre prompting para asistentes de IA, de descarga gratuita. Trabaja en el área comercial B2B de una empresa del sector de la desalación y el tratamiento de aguas industriales. Vive en Bilbao."
-  en: "Aitor Rioja is the author of “Charlando con la IA”, a practical guide in Spanish with 17 lessons on prompting AI assistants, free to download. He works in B2B sales at a company in the desalination and industrial water treatment sector. He lives in Bilbao."
+  es: "Aitor Rioja es un profesional de Bilbao que aplica la IA a la venta técnica B2B en sectores industriales. Convierte conocimiento técnico en material que el comprador explora por su cuenta, como la serie de juegos Water Wars. Trabaja en venta técnica B2B industrial desde 2016, hoy en el sector del tratamiento de aguas, y es autor de «Charlando con la IA», una guía práctica de prompting de descarga gratuita."
+  en: "Aitor Rioja is a Bilbao-based professional who applies AI to technical B2B sales in industrial sectors. He turns technical knowledge into material that buyers explore on their own, such as the Water Wars game series. He has worked in industrial technical B2B sales since 2016, currently in water treatment, and is the author of “Charlando con la IA”, a practical prompting guide in Spanish, free to download."
+# Desambiguación frente a homónimos (Person.disambiguatingDescription). No nombra a nadie más.
+disambiguating:
+  es: "Profesional de Bilbao que aplica la IA a la venta técnica B2B industrial; autor de «Charlando con la IA» y de la serie de juegos Water Wars."
+  en: "Bilbao-based professional applying AI to industrial technical B2B sales; author of “Charlando con la IA” and of the Water Wars game series."
 knowsAbout:
-  - { es: "Ingeniería de prompts", en: "Prompt engineering" }
-  - { es: "Modelos de lenguaje", en: "Large language models" }
-  - { es: "IA generativa", en: "Generative AI" }
+  - { es: "Venta técnica B2B", en: "Technical B2B sales" }
+  - { es: "IA aplicada a ventas", en: "AI in sales" }
   - { es: "Asistentes de IA", en: "AI assistants" }
-  - { es: "Desalación", en: "Desalination" }
+  - { es: "Ingeniería de prompts", en: "Prompt engineering" }
+  - { es: "Desarrollo de software asistido por IA", en: "AI-assisted software development" }
+  - { es: "Juegos educativos", en: "Serious games" }
   - { es: "Tratamiento de aguas industriales", en: "Industrial water treatment" }
-  - { es: "Ventas B2B", en: "B2B sales" }
+  - { es: "Desalación", en: "Desalination" }
 languages:
   - { code: es, name: { es: "Español", en: "Spanish" } }
   - { code: en, name: { es: "Inglés", en: "English" } }
