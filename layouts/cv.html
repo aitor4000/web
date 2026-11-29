@@ -7,8 +7,9 @@
 <section aria-labelledby="h-exp">
   <h2 id="h-exp">{{ i18n "experience" }}</h2>
   {{ range . }}
+  {{ $e := . }}
   <article class="entry">
-    {{ with .start }}<p class="when">{{ i18n "current" }} <time datetime="{{ . }}">{{ partial "datefmt.html" . }}</time></p>{{ end }}
+    {{ with .start }}<p class="when">{{ if $e.end }}<time datetime="{{ . }}">{{ partial "datefmt.html" . }}</time> {{ i18n "dateTo" }} <time datetime="{{ $e.end }}">{{ partial "datefmt.html" $e.end }}</time>{{ else }}{{ i18n "current" }} <time datetime="{{ . }}">{{ partial "datefmt.html" . }}</time>{{ end }}</p>{{ end }}
     <div>
       <h3>{{ partial "tr.html" .role }}</h3>
       <p>{{ partial "tr.html" .organization }}</p>
@@ -23,7 +24,7 @@
   <h2 id="h-edu">{{ i18n "education" }}</h2>
   {{ range . }}
   <article class="entry">
-    <p class="when">{{ with .start }}{{ . }}{{ end }}{{ with .end }} a {{ . }}{{ end }}</p>
+    <p class="when">{{ with .start }}{{ . }}{{ end }}{{ with .end }} {{ i18n "dateTo" }} {{ . }}{{ end }}</p>
     <div>
       <h3>{{ partial "tr.html" .title }}</h3>
       <p>{{ partial "tr.html" .institution }}</p>
