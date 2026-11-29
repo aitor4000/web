@@ -10,7 +10,7 @@ disableKinds = ["taxonomy", "term"]
 [params]
   # Mientras sea true, todas las páginas llevan <meta name="robots" content="noindex">.
   # Se pone a false al cerrar la Fase 4 (validación), antes de dar de alta el sitio en buscadores.
-  noindex = true
+  noindex = false
   email = "contact@aitorrioja.com"
   defaultLang = "es"
   ogImage = "img/og.png"
