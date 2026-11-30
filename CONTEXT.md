@@ -1,0 +1,238 @@
+# CONTEXT.md: aitorrioja.com
+
+Memoria técnica pública del proyecto: infraestructura, build, estructura de datos y procedimientos. Basta para reconstruir el sitio o llevarlo a otro host. No contiene credenciales, la dirección de destino del correo, notas personales, datos del equipo local ni razonamiento editorial o comercial; eso vive fuera del repo.
+
+Última actualización: 2026-11-30.
+
+## Propósito
+
+Web personal de Aitor Rioja. Sitio estático bilingüe (ES/EN), legible sin JavaScript, con datos estructurados (JSON-LD, JSON Resume, `llms.txt`) para que buscadores y agentes de IA lo lean e identifiquen sin ambigüedad.
+
+## Estado
+
+| Fase | Contenido | Estado |
+|---|---|---|
+| 0 | Decisiones previas | Hecha |
+| 1 | Repo, workflow, dominio, HTTPS y redirección de `www` | En curso (falta pasar `scripts/verificar.sh` completo) |
+| 2 | Esqueleto Hugo, esquema de `data/`, plantillas, JSON-LD, licencias REUSE | Hecha |
+| 3 | Contenido: CV, credenciales, hitos, libro, juegos | En curso (libro y juegos publicados; faltan hitos; credenciales vacías hasta que haya alguna emitida) |
+| 4 | Validación: `curl`, schema.org, Rich Results, Lighthouse, prueba con LLM | Hecha el 2026-11-29, salvo la prueba con un LLM con búsqueda, que espera a la indexación |
+| 5 | Google Search Console y Bing Webmaster Tools | Hecha el 2026-11-30 |
+| 6 | Identidad verificable: Bluesky, `rel="me"` recíprocos | Pendiente |
+| R | Rediseño de portada, juegos y Open Graph | En curso (falta la página de caso de Water Wars) |
+
+## Registro de decisiones
+
+Fecha = fecha de registro en este archivo.
+
+### 2026-11-06: Dominio y URL canónica
+`aitorrioja.com`, registrado en Porkbun a 10 años. Canónico en el apex; `www` redirige al apex.
+
+### 2026-11-06: Hosting en GitHub Pages
+Permite servir el libro desde el propio dominio y compilar Hugo con GitHub Actions. Descartado Codeberg Pages: sus condiciones exigen licencias libres en repos públicos (CC BY-NC no lo es) y objetan cuentas usadas solo como web personal. Coste asumido: proveedor estadounidense. Mitigación: sitio estático en git, migrable en minutos (ver «Migrar a otro host»).
+
+### 2026-11-06: Hugo sin tema de terceros
+Binario único sin dependencias npm, multilenguaje nativo y HTML completo generado en build. Descartado HTML con datos JSON renderizados en cliente, porque oculta el contenido a rastreadores que no ejecutan JavaScript.
+
+### 2026-11-06: Bilingüe
+Español como fuente, en `/`; inglés como traducción, en `/en/`.
+
+### 2026-11-06: Privacidad técnica
+Sin analítica, cookies, fuentes externas ni CDN de terceros. Todo se sirve desde el repo.
+
+### 2026-11-06: Contacto
+`contact@aitorrioja.com` con el reenvío gratuito de Porkbun (solo recepción). El backend se sustituye cambiando solo los registros de correo, sin tocar la web. Descartado el autohospedaje por entregabilidad y mantenimiento.
+
+### 2026-11-06: Identidad
+Nombre canónico «Aitor Rioja», sin segundo apellido. Sin fotografía.
+
+### 2026-11-06: Licencias
+MIT para el código (`layouts/`, `i18n/`, workflow, configuración); CC BY 4.0 para el contenido (`data/`, `content/`); CC BY-NC 4.0 para el libro; OFL 1.1 para las fuentes. Declaración por ruta con la especificación REUSE.
+
+### 2026-11-06: Libro
+aitorrioja.com es el único canal de distribución del libro y su fuente canónica.
+
+### 2026-11-06: Repositorio y verificación del dominio
+Repo público `github.com/aitor4000/web`, rama `main`. Dominio verificado a nivel de cuenta en GitHub Pages (TXT `_github-pages-challenge-aitor4000`): impide que otra cuenta publique en el dominio o en sus subdominios inmediatos.
+
+### 2026-11-06: Build
+GitHub Actions con las acciones oficiales por tag mayor (`checkout@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`). Hugo estándar fijado en 0.168.0 con verificación SHA-256 del binario. Regla: solo versiones con al menos 14 días publicadas. Sin archivo `CNAME`: con workflow propio, GitHub lo ignora.
+
+### 2026-11-06: Limpieza de la zona DNS
+Se eliminan los registros por defecto de Porkbun: `ALIAS` del apex y `CNAME` comodín hacia `uixie.porkbun.com`, el URL forwarding y dos TXT `_acme-challenge` residuales. Motivo: la documentación de GitHub desaconseja los registros comodín porque exponen a la toma de subdominios aunque el dominio esté verificado. Se añade DMARC `p=reject`.
+
+### 2026-11-13: Contacto operativo
+El reenvío de `contact@aitorrioja.com` funciona, probado con un envío desde una dirección ajena al buzón de destino.
+
+### 2026-11-13: Nodo `Person`
+Sin `jobTitle` ni `worksFor`. Cargo y empresa figuran en la experiencia del CV y en `resume.json`, donde la empresa va en el campo `name` de cada puesto, como define JSON Resume.
+
+### 2026-11-13: URLs bilingües
+Español: `/`, `/cv/`, `/hitos/`, `/libro/`, `/juegos/`. Inglés: `/en/`, `/en/cv/`, `/en/milestones/`, `/en/book/`, `/en/games/`. Cada página declara `canonical`, sus `hreflang` y `x-default`, que apunta a la versión en español de la misma página. `/es/` redirige a `/`. El menú muestra «Trayectoria» / «Career» para `/cv/`; el selector de idioma, el código («EN», «ES») con el nombre completo en `title`.
+
+### 2026-11-13: Fecha de modificación
+`dateModified` y `lastmod` salen de la variable `HUGO_LASTMOD`, que el workflow rellena con el último commit que toca `data/`, `content/`, `i18n/` o `static/libro/`. Fecha única para todo el sitio. Sin la variable (build local) se usa la hora actual.
+
+### 2026-11-13: Fechas de hitos
+`date` admite `AAAA`, `AAAA-MM` o `AAAA-MM-DD`, para no inventar un día que no se conoce.
+
+### 2026-11-13: Licencia del libro en REUSE
+El texto de `CC-BY-NC-4.0` entra en `LICENSES/` con el PDF del libro, no antes: sin ningún archivo bajo esa licencia, `reuse lint` lo marca como sin uso. Cumplido el 2026-11-28.
+
+### 2026-11-27: Página de juegos
+`/juegos/` y `/en/games/` presentan la serie Water Wars como una estantería: un destacado en 16:9 y el resto en portada vertical 2:3, con desplazamiento horizontal en CSS (`scroll-snap`), sin JavaScript. Debajo, una ficha en texto por juego (etapa, resumen, género, controles, plataforma, idioma), porque los juegos dibujan en `canvas` y un agente no lee su contenido. Datos en `data/games.yaml`; estilos en `assets/css/juegos.css`, incrustados solo en esa página. JSON-LD: `VideoGameSeries` como `mainEntity` y un `VideoGame` por juego, con `author` apuntando a `#person`. Los juegos están alojados en Netlify y se enlazan.
+
+### 2026-11-28: Juegos, titularidad
+Los cuatro juegos Water Wars y sus portadas son de Aitor Rioja, que tiene los derechos.
+
+### 2026-11-28: Libro, versión 2.1
+Versión 2.1 (noviembre de 2026) en `static/libro/aitor-rioja-charlando-con-la-ia.pdf`. Respecto a la 1.0 (octubre de 2025): las lecciones 1 a 3 se funden en «Anatomía de un buen prompt», se añade la lección 17 («Errores comunes y antipatrones») y una nota final; quedan 17 lecciones más la introducción. PDF con etiquetas de accesibilidad e idioma `es`. La URL del PDF no cambia entre versiones: se sustituye el archivo y se actualizan `version`, `date_modified`, `pages`, `size` y `size_bytes` en `data/book.yaml`. `datePublished` conserva la fecha de la primera edición; `dateModified`, la de la versión actual.
+
+### 2026-11-28: Artefactos de build fuera del repo
+`.gitignore` excluye `public/`, `resources/` y `.hugo_build.lock`.
+
+### 2026-11-28: `alternateName` del libro
+El nodo `Book` usaba `alternativeName`, que no existe en schema.org; se corrige a `alternateName` (título y subtítulo).
+
+### 2026-11-28: Identidad de los commits
+Los commits se firman como «Aitor Rioja» con el email noreply de GitHub, configurado en `git config --global`. En GitHub están activadas «Keep my email addresses private» y «Block command line pushes that expose my email». El 2026-11-30 se reescribió el historial con `git filter-repo`; los hashes anteriores a esa fecha ya no existen en el repo.
+
+### 2026-11-28: `static/agente-colector/` bajo CC BY 4.0
+La página de la app agente-colector y su política de privacidad entran en el bloque de contenido de `REUSE.toml`.
+
+### 2026-11-29: Fechas de experiencia y formación
+El CV muestra el intervalo completo («octubre 2018 a agosto 2019») cuando hay `end`, y «Desde» solo para el puesto actual. El separador sale de `i18n` (`dateTo`).
+
+### 2026-11-29: Dirección visual «Panel de planta»
+- Tipografía: Space Grotesk 500 y 700 (títulos, marcadores, interfaz) y Silkscreen 400 (etiquetas de píxel); texto corrido en la sans del sistema. WOFF2 autoalojadas con subconjunto latino ES/EN.
+- Escala 1,2 sobre 17 px; ritmo de 8 px; bordes de 2 px sin radios; sombra escalonada de 4 px solo en el botón principal.
+- Paleta clara: fondo `#eef3f3`, paneles `#ffffff`, texto `#0e1d22` (15,4:1), secundario `#42565c` (6,9:1), bordes `#73898e` (3,29:1), acento `#00626b` (6,34:1; blanco encima, 7,1:1), marcador `#1c6b34` (5,86:1), aviso `#7a4f00` (6,36:1).
+- Paleta oscura: fondo `#0a1316`, paneles `#0f1d21`, texto `#dcf1f3` (16,03:1), secundario `#93b0b6` (8,17:1), bordes `#56767c` (3,83:1), acento `#52d3dc` (10,48:1), marcador `#7ee08f` (11,58:1), aviso `#ffc85a` (12,22:1). Ratios sobre el fondo de cada modo.
+- Recurso gráfico: gota de agua en píxeles, SVG en línea y decorativo (`layouts/_partials/drop.html`).
+- Reglas de uso: Silkscreen solo en etiquetas de hasta tres palabras, a 16 px o más; el marcador solo lleva cifras verificables, con su etiqueta en el mismo `<li>`; ninguna animación automática de más de 5 segundos (WCAG 2.2.2); transiciones solo con `prefers-reduced-motion: no-preference`.
+
+### 2026-11-29: Arquitectura de la portada
+Bloques: menú; primer pantallazo (etiqueta, H1, entradilla, subtítulo, botón y marcador); «Por qué»; «Cómo lo hace»; «Pruebas»; «Ponencias y talleres»; «Preguntas frecuentes»; «Últimos hitos»; pie. El copy sale de `data/home.yaml` (ES/EN) y de `data/profile.yaml` (`tagline`, `headline`, `summary`, `bio`, `disambiguating`). El marcador y las etiquetas con cifras se calculan desde `data/games.yaml` y `data/book.yaml`; las cifras citadas en prosa se revisan a mano. El h-card envuelve el contenido de la portada y la URL canónica va en `<data class="u-url u-uid">`.
+
+### 2026-11-29: Dato externo en la portada
+El bloque «Por qué» cita dos encuestas de Gartner (marzo y mayo de 2026), con enlace a cada nota de prensa. Se revisa cuando Gartner publique una edición más reciente.
+
+### 2026-11-29: Preguntas frecuentes sin `FAQPage`
+HTML normal. Google restringió en 2023 los resultados enriquecidos de FAQ a webs de gobierno y salud y en 2026 los retiró.
+
+### 2026-11-29: Coherencia entre salidas
+`<title>` y `og:title` de la portada: nombre y `tagline`. Meta description y `og:description`: `summary`. `Person.description`: `bio`; `Person.disambiguatingDescription`: `disambiguating`. El `@graph` de la portada incluye `Book` y `VideoGameSeries` con los mismos `@id` que `/libro/` y `/juegos/`. `resume.json`: `basics.label` igual a `tagline` y sección `projects` con Water Wars.
+
+### 2026-11-29: Página de caso Water Wars (pendiente)
+URLs reservadas: `/juegos/como-se-hizo/` y `/en/games/how-it-was-made/`. Hasta que se publique, la portada enlaza solo a `/juegos/`.
+
+### 2026-11-29: Implementación de la dirección visual
+`assets/css/main.css` con los tokens de «Panel de planta». Fuentes en `static/fonts/` (19,4 KB), con `LICENSES/OFL-1.1.txt` y anotaciones en `REUSE.toml`. `/juegos/` usa la paleta oscura en los dos modos, como una pantalla dentro de la página. Open Graph: `static/img/og.png` (ES) y `static/img/og-en.png` (EN), 1200x630, cuantizadas a 64 colores, sin EXIF; llevan el manifiesto C2PA que añade la herramienta con la que se generaron. Los idiomas distintos del predeterminado usan `img/og-<idioma>.png`. Favicon: `static/img/favicon.svg`, con color según `prefers-color-scheme`.
+
+### 2026-11-29: Validación técnica
+Lighthouse 13.6 sobre Hugo 0.168.0: rendimiento, accesibilidad y buenas prácticas 100 en portada ES y EN, juegos, trayectoria y libro, en móvil y escritorio. Portada: 39 KiB sin comprimir. Foco visible en todos los elementos enfocables. Contraste: texto por encima de 4,5:1 y bordes por encima de 3:1 en los dos modos. `reuse lint` conforme.
+
+### 2026-11-29: Validadores externos y retirada del `noindex`
+validator.schema.org: 0 errores y 0 advertencias en portada, trayectoria, libro, juegos e hitos, en ES y EN. Rich Results Test de la portada: página de perfil válida. Se retira el `noindex` de `hugo.toml`.
+
+### 2026-11-30: Buscadores
+Alta y verificación por DNS en Google Search Console (TXT en el apex) y Bing Webmaster Tools (CNAME). Sitemap enviado y solicitada la indexación del apex, que Google tenía registrado con la antigua página de aparcamiento de Porkbun.
+
+## Infraestructura
+
+**Registrador y DNS:** Porkbun. Nameservers `curitiba`, `fortaleza`, `maceio` y `salvador`, todos en `.ns.porkbun.com`.
+
+**Zona DNS (estado objetivo):**
+
+| Tipo | Host | Valor | Función |
+|---|---|---|---|
+| A | apex | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` | GitHub Pages |
+| AAAA | apex | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` | GitHub Pages (IPv6) |
+| CNAME | `www` | `aitor4000.github.io` | GitHub redirige `www` al apex |
+| MX | apex | `fwd1.porkbun.com` (10), `fwd2.porkbun.com` (20) | Reenvío de correo |
+| TXT | apex | `v=spf1 include:_spf.porkbun.com ~all` | SPF del reenvío |
+| TXT | `_dmarc` | `v=DMARC1; p=reject;` | Bloquea suplantación del dominio |
+| TXT | `_github-pages-challenge-aitor4000` | token de GitHub | Verificación de cuenta. No borrar |
+| TXT | apex | token de Google | Verificación de Search Console. No borrar |
+| CNAME | código de Bing | valor indicado por Bing | Verificación de Bing Webmaster Tools. No borrar |
+
+Ningún registro comodín.
+
+**Correo:** reenvío de Porkbun de `contact@` a un buzón privado, no documentado aquí. Solo recibe.
+
+**GitHub Pages:** fuente «GitHub Actions»; dominio personalizado `aitorrioja.com`; «Enforce HTTPS» activado; certificado gestionado por GitHub.
+
+## Desplegar
+
+- Cada push a `main` ejecuta `.github/workflows/pages.yml`, que calcula `HUGO_LASTMOD`, compila y publica.
+- Ejecución manual: pestaña Actions → «Publicar en GitHub Pages» → «Run workflow».
+- Previsualización local: `hugo server` y abrir `http://localhost:1313/`. La versión que vale es la del workflow.
+- Entorno local: clon del repo; Hugo y la CLI de GitHub (`gh`); `gh auth login` (HTTPS, navegador) y `gh auth setup-git` para que `git push` use esas credenciales.
+- Cambios entregados como parche: `git apply --check <parche>` y después `git apply <parche>`.
+- Actualizar Hugo: cambiar `HUGO_VERSION` en el workflow (respetando la regla de 14 días), compilar en local y hacer push.
+
+## Comprobar
+
+`scripts/verificar.sh` contrasta DNS y HTTP con el estado objetivo descrito arriba. Modos: `dns`, `http` o `todo` (por defecto). Sale con código distinto de 0 si algo falla. Si una red filtra las consultas AAAA por el puerto 53 (devuelven vacío incluso para google.com), el script repite esa consulta por DNS sobre HTTPS (dns.google) y lo indica con un AVISO.
+
+## Estructura del repo
+
+```
+CONTEXT.md  README.md  REUSE.toml  hugo.toml  .gitignore
+LICENSES/        textos de licencia (REUSE): CC-BY-4.0, CC-BY-NC-4.0, MIT, OFL-1.1
+assets/css/      main.css, incrustada en cada página; juegos.css, solo en /juegos/
+content/es|en/   páginas mínimas por idioma; el contenido sale de data/
+data/            profile, home, experience, education, credentials, milestones, book, games (YAML)
+i18n/            textos de interfaz es y en
+layouts/         plantillas y parciales; JSON-LD en _partials/jsonld.html
+scripts/         verificar.sh
+static/agente-colector/  página de la app agente-colector y su política de privacidad
+static/fonts/    Space Grotesk y Silkscreen en WOFF2 (OFL 1.1)
+static/img/      og.png, og-en.png, favicon.svg; juegos/ con las portadas (WebP)
+static/libro/    PDF del libro (URL estable entre versiones)
+```
+
+## Salidas generadas
+
+Todas salen de `data/` en el build y están en ambos idiomas (las del inglés bajo `/en/`):
+
+| Salida | Ruta |
+|---|---|
+| HTML semántico: perfil, CV, hitos, libro, juegos | `/`, `/cv/`, `/hitos/`, `/libro/`, `/juegos/` |
+| JSON-LD (`@graph` con `WebSite`, `Person`, `ProfilePage` o `WebPage`; `Book` y `VideoGameSeries` también en la portada) | en el `<head>` de cada página |
+| JSON Resume | `/resume.json` |
+| Resumen para modelos (apuesta sin estándar consolidado) | `/llms.txt` |
+| RSS de hitos | `/hitos/index.xml` |
+| Sitemap: índice con un archivo por idioma, con `hreflang` | `/sitemap.xml` |
+| `h-card` y enlaces `rel="me"` | portada |
+| Open Graph | `<head>` |
+
+## Añadir contenido
+
+Se edita solo `data/`. Desde el móvil: GitHub, abrir el archivo, icono del lápiz, «Commit changes». Cada commit en `main` publica el sitio.
+
+**Hito nuevo:** añadir un bloque a `data/milestones.yaml`.
+
+```yaml
+- id: AAAA-MM-slug
+  date: "AAAA-MM"        # o AAAA, o AAAA-MM-DD; entre comillas
+  type: publication      # publication | certification | project | talk | award | other
+  title:   { es: "...", en: "..." }
+  summary: { es: "...", en: "..." }
+  evidence: https://...  # URL verificable
+  tags: [llm, prompt-engineering]
+```
+
+Los hitos de tipo `award` alimentan `Person.award`. Los de tipo `certification` no generan credencial por sí solos: la credencial se declara en `data/credentials.yaml`, con `name`, `issuer`, `date` y `url` de verificación.
+
+**Juego nuevo:** añadir un bloque a `games` en `data/games.yaml` (campos `id`, `order`, `name`, `stage`, `genre`, `summary`, `controls`, `url`, `cover`, `cover_alt`) y su portada 480x720 en WebP, sin metadatos, en `static/img/juegos/`. Para cambiar el destacado, mover `featured: true` y dar `cover_wide` (960x540) al nuevo.
+
+**Portada:** `home.yaml` y los campos de `profile.yaml` (`tagline`, `headline`, `summary`, `bio`, `disambiguating`).
+
+**Otros archivos:** `profile.yaml` (identidad, bio, áreas de conocimiento, enlaces con `same_as` y `rel_me`), `experience.yaml`, `education.yaml`, `credentials.yaml` y `book.yaml`. Una lista vacía (`[]`) no genera sección ni propiedad en el JSON-LD. Los textos con claves `es` y `en` se muestran según el idioma de la página.
+
+**Reglas:** cada logro con evidencia verificable; cargos y fechas idénticos a LinkedIn; sin información interna del empleador.
+
+## Migrar a otro host
+
+1. `hugo --gc --minify` genera en `public/` el sitio completo, servible por
