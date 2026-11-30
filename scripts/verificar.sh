@@ -28,6 +28,10 @@ check_dns() {
 
   esperado=$(echo 2606:50c0:8000::153 2606:50c0:8001::153 2606:50c0:8002::153 2606:50c0:8003::153 | lista)
   obtenido=$(q "$D" AAAA | lista)
+  if [ -z "$obtenido" ]; then
+    obtenido=$(curl -s --max-time 10 "https://dns.google/resolve?name=${D}&type=AAAA" | grep -o '"data":"[^"]*"' | cut -d'"' -f4 | lista)
+    [ -n "$obtenido" ] && echo "  AVISO  AAAA vacío por el puerto 53; consultado por DNS sobre HTTPS (la red filtra AAAA)"
+  fi
   [ "$obtenido" = "$esperado" ] && ok "AAAA del apex: GitHub Pages" || ko "AAAA del apex: '${obtenido}'"
 
   obtenido=$(q "$W" CNAME)
