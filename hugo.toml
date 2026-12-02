@@ -18,6 +18,8 @@ disableKinds = ["taxonomy", "term"]
   licenseCode = "https://opensource.org/license/mit"
   licenseBook = "https://creativecommons.org/licenses/by-nc/4.0/"
   repo = "https://github.com/aitor4000/web"
+  # Primer mes de la barra de trayectoria (layouts/_partials/timeline.html). Los puestos anteriores solo figuran en la lista.
+  timelineFrom = "2016-11"
 
 [markup.goldmark.renderer]
   unsafe = false

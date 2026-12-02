@@ -8,6 +8,7 @@
 {{- end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
@@ -38,4 +39,5 @@
 <meta name="twitter:card" content="summary_large_image">
 {{ partial "jsonld.html" . }}
 {{ $css := resources.Get "css/main.css" | minify }}<style>{{ $css.Content | safeCSS }}</style>
+{{ if eq .Layout "muestrario" }}{{ with resources.Get "css/muestrario.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}{{ end }}
 {{ if eq .Layout "juegos" }}{{ with resources.Get "css/juegos.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}{{ end }}

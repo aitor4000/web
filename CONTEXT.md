@@ -2,7 +2,7 @@
 
 Memoria técnica pública del proyecto: infraestructura, build, estructura de datos y procedimientos. Basta para reconstruir el sitio o llevarlo a otro host. No contiene credenciales, la dirección de destino del correo, notas personales, datos del equipo local ni razonamiento editorial o comercial; eso vive fuera del repo.
 
-Última actualización: 2026-11-30.
+Última actualización: 2026-12-02.
 
 ## Propósito
 
@@ -19,7 +19,7 @@ Web personal de Aitor Rioja. Sitio estático bilingüe (ES/EN), legible sin Java
 | 4 | Validación: `curl`, schema.org, Rich Results, Lighthouse, prueba con LLM | Hecha el 2026-11-29, salvo la prueba con un LLM con búsqueda, que espera a la indexación |
 | 5 | Google Search Console y Bing Webmaster Tools | Hecha el 2026-11-30 |
 | 6 | Identidad verificable: Bluesky, `rel="me"` recíprocos | Pendiente |
-| R | Rediseño de portada, juegos y Open Graph | En curso (falta la página de caso de Water Wars) |
+| R | Rediseño de portada, juegos y Open Graph | En curso (secciones en dos columnas, migas, barra de trayectoria y solo modo claro el 2026-12-02; falta la página de caso de Water Wars) |
 
 ## Registro de decisiones
 
@@ -107,7 +107,7 @@ El CV muestra el intervalo completo («octubre 2018 a agosto 2019») cuando hay 
 - Tipografía: Space Grotesk 500 y 700 (títulos, marcadores, interfaz) y Silkscreen 400 (etiquetas de píxel); texto corrido en la sans del sistema. WOFF2 autoalojadas con subconjunto latino ES/EN.
 - Escala 1,2 sobre 17 px; ritmo de 8 px; bordes de 2 px sin radios; sombra escalonada de 4 px solo en el botón principal.
 - Paleta clara: fondo `#eef3f3`, paneles `#ffffff`, texto `#0e1d22` (15,4:1), secundario `#42565c` (6,9:1), bordes `#73898e` (3,29:1), acento `#00626b` (6,34:1; blanco encima, 7,1:1), marcador `#1c6b34` (5,86:1), aviso `#7a4f00` (6,36:1).
-- Paleta oscura: fondo `#0a1316`, paneles `#0f1d21`, texto `#dcf1f3` (16,03:1), secundario `#93b0b6` (8,17:1), bordes `#56767c` (3,83:1), acento `#52d3dc` (10,48:1), marcador `#7ee08f` (11,58:1), aviso `#ffc85a` (12,22:1). Ratios sobre el fondo de cada modo.
+- Paleta oscura (retirada el 2026-12-02, ver «Solo modo claro»): fondo `#0a1316`, paneles `#0f1d21`, texto `#dcf1f3` (16,03:1), secundario `#93b0b6` (8,17:1), bordes `#56767c` (3,83:1), acento `#52d3dc` (10,48:1), marcador `#7ee08f` (11,58:1), aviso `#ffc85a` (12,22:1). Ratios sobre el fondo de cada modo.
 - Recurso gráfico: gota de agua en píxeles, SVG en línea y decorativo (`layouts/_partials/drop.html`).
 - Reglas de uso: Silkscreen solo en etiquetas de hasta tres palabras, a 16 px o más; el marcador solo lleva cifras verificables, con su etiqueta en el mismo `<li>`; ninguna animación automática de más de 5 segundos (WCAG 2.2.2); transiciones solo con `prefers-reduced-motion: no-preference`.
 
@@ -138,6 +138,24 @@ validator.schema.org: 0 errores y 0 advertencias en portada, trayectoria, libro,
 ### 2026-11-30: Buscadores
 Alta y verificación por DNS en Google Search Console (TXT en el apex) y Bing Webmaster Tools (CNAME). Sitemap enviado y solicitada la indexación del apex, que Google tenía registrado con la antigua página de aparcamiento de Porkbun.
 
+### 2026-12-02: Secciones en dos columnas
+Portada, trayectoria y libro. Cada `<section class="sec">` pone el H2 en la columna izquierda y `.sec-body` en la derecha (5:7) desde 56 rem; lo que no es `.sec-body` (paneles de pruebas) ocupa el ancho completo. Por debajo de 56 rem, una columna. Encima de cada H2, un píxel de 16 px (dos módulos del ritmo de 8) en el color de acento, dibujado con borde para que se vea con `forced-colors`. El H2 de sección pasa a `clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem)`.
+
+### 2026-12-02: Regla bajo el H1
+Páginas interiores (`main > h1`, `main > article > h1`): borde inferior de 4 px en el color del texto.
+
+### 2026-12-02: Migas de pan
+Todas las páginas salvo la portada: `layouts/_partials/breadcrumbs.html`, con separador decorativo (`content: "/" / ""`) y el paso actual con `aria-current="page"`. JSON-LD: nodo `BreadcrumbList` (`<url>#breadcrumb`) enlazado desde el `WebPage` con `breadcrumb`. Nombre de cada paso: el `Title` de la página; la portada, i18n `home` («Inicio», «Home»). En `/libro/` el último paso es el título del libro, igual que el `<title>`, el H1 y el nodo `Book`.
+
+### 2026-12-02: Barra de trayectoria
+`layouts/_partials/timeline.html`, en `/cv/`, bajo la entradilla. Un bloque por organización, con ancho proporcional a los meses (`flex-grow` en línea), desde `params.timelineFrom` (`2016-11`, en `hugo.toml`) hasta el mes del build: los puestos que terminan antes de esa fecha no entran en la barra y el que la cruza se recorta; todos siguen en la lista de experiencia. Puestos consecutivos en la misma organización se funden; huecos de 3 meses o más, con borde discontinuo. Colores: puesto actual en acento, 24 meses o más en tinta, el resto en secundario. Consultas de contenedor: por debajo de 7,5 rem el bloque muestra solo el nombre, más pequeño; por debajo de 3,5 rem, nada. `aria-hidden`: la lista es la fuente para lectores y agentes. No se imprime. El extremo derecho avanza solo con cada build.
+
+### 2026-12-02: Solo modo claro
+Sustituye a la paleta oscura del 2026-11-29. `color-scheme: only light` en `:root` y `<meta name="color-scheme" content="only light">` en el `<head>`: el `only` desactiva también el oscurecimiento automático de Chrome. `/juegos/` conserva su panel oscuro, que no depende del modo. El favicon sigue cambiando de color con el tema del navegador, porque se dibuja sobre la barra de pestañas y no sobre la página.
+
+### 2026-12-02: Muestrario
+`content/es/muestrario.md` (`draft: true`) con `layouts/muestrario.html`: muestras de la paleta leídas de `main.css`, con el contraste calculado en el build (`layouts/_partials/lum.html`), escala tipográfica y componentes. Ancho de cada muestra: peso de uso (fondo 32, paneles 22, texto 16, secundario 9, acento 9, bordes 6, marcador 3, aviso 3). Se ve solo con `hugo server -D` en `/muestrario/`; el workflow no compila borradores. Estilos en `assets/css/muestrario.css`, solo en esa página.
+
 ## Infraestructura
 
 **Registrador y DNS:** Porkbun. Nameservers `curitiba`, `fortaleza`, `maceio` y `salvador`, todos en `.ns.porkbun.com`.
@@ -167,6 +185,7 @@ Ningún registro comodín.
 - Cada push a `main` ejecuta `.github/workflows/pages.yml`, que calcula `HUGO_LASTMOD`, compila y publica.
 - Ejecución manual: pestaña Actions → «Publicar en GitHub Pages» → «Run workflow».
 - Previsualización local: `hugo server` y abrir `http://localhost:1313/`. La versión que vale es la del workflow.
+- Muestrario de la dirección visual: `hugo server -D` y abrir `http://localhost:1313/muestrario/`.
 - Entorno local: clon del repo; Hugo y la CLI de GitHub (`gh`); `gh auth login` (HTTPS, navegador) y `gh auth setup-git` para que `git push` use esas credenciales.
 - Cambios entregados como parche: `git apply --check <parche>` y después `git apply <parche>`.
 - Actualizar Hugo: cambiar `HUGO_VERSION` en el workflow (respetando la regla de 14 días), compilar en local y hacer push.
@@ -180,7 +199,7 @@ Ningún registro comodín.
 ```
 CONTEXT.md  README.md  REUSE.toml  hugo.toml  .gitignore
 LICENSES/        textos de licencia (REUSE): CC-BY-4.0, CC-BY-NC-4.0, MIT, OFL-1.1
-assets/css/      main.css, incrustada en cada página; juegos.css, solo en /juegos/
+assets/css/      main.css, incrustada en cada página; juegos.css, solo en /juegos/; muestrario.css, solo en el muestrario
 content/es|en/   páginas mínimas por idioma; el contenido sale de data/
 data/            profile, home, experience, education, credentials, milestones, book, games (YAML)
 i18n/            textos de interfaz es y en

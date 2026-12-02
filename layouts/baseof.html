@@ -19,6 +19,7 @@
   </nav>
 </header>
 <main id="main">
+{{ if not .IsHome }}{{ partial "breadcrumbs.html" . }}{{ end }}
 {{ block "main" . }}{{ end }}
 </main>
 <footer class="site-footer">

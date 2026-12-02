@@ -16,8 +16,9 @@
     <dt>{{ i18n "price" }}</dt><dd>{{ if $b.free }}{{ i18n "free" }}{{ end }}</dd>
   </dl>
 
-  <section aria-labelledby="h-dl">
+  <section class="sec" aria-labelledby="h-dl">
     <h2 id="h-dl">{{ i18n "download" }}</h2>
+    <div class="sec-body">
     {{ with $b.formats }}
     <ul class="plain">
       {{ range . }}<li><a href="{{ .url }}">{{ $b.title.es }} ({{ .format }}, {{ .size }})</a></li>
@@ -27,15 +28,18 @@
     <p>{{ i18n "downloadPending" }}</p>
     {{ end }}
     <p>{{ i18n "commercialUse" }} <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+    </div>
   </section>
 
-  <section aria-labelledby="h-cont">
+  <section class="sec" aria-labelledby="h-cont">
     <h2 id="h-cont">{{ i18n "contents" }}</h2>
+    <div class="sec-body">
     <ol start="0" class="lessons">
       {{ range $b.lessons }}<li>{{ partial "tr.html" . }}</li>
       {{ end }}
     </ol>
     <p>{{ i18n "finalTest" }}.</p>
+    </div>
   </section>
 </article>
 {{ end }}

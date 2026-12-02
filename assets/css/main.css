@@ -1,11 +1,12 @@
-/* aitorrioja.com · dirección visual «Panel de planta» (CONTEXT.md, 2026-11-29).
+/* aitorrioja.com · dirección visual «Panel de planta» (CONTEXT.md, 2026-11-29; solo modo claro desde 2026-12-02).
    Tokens en custom properties; mobile-first; sin dependencias. Fuentes autoalojadas (OFL 1.1) en /fonts/. */
 @font-face { font-family: "Space Grotesk"; src: url("/fonts/space-grotesk-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Space Grotesk"; src: url("/fonts/space-grotesk-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Silkscreen"; src: url("/fonts/silkscreen-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
-  color-scheme: light dark;
+  /* Solo modo claro. «only» impide que el navegador oscurezca la página por su cuenta (Auto Dark Theme de Chrome). */
+  color-scheme: only light;
   /* Color. Ratios WCAG 2.2 sobre --bg: ink 15,4 · muted 6,9 · rule 3,29 · accent 6,34 · hud 5,86 · amber 6,36 */
   --bg: #eef3f3;
   --surface: #ffffff;
@@ -32,20 +33,6 @@
   --s6: 3rem;
   --border: 2px;
   --measure: 40rem;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Ratios sobre --bg: ink 16,03 · muted 8,17 · rule 3,83 · accent 10,48 · hud 11,58 · amber 12,22 */
-    --bg: #0a1316;
-    --surface: #0f1d21;
-    --ink: #dcf1f3;
-    --muted: #93b0b6;
-    --rule: #56767c;
-    --accent: #52d3dc;
-    --on-accent: #0a1316;
-    --hud: #7ee08f;
-    --amber: #ffc85a;
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -142,10 +129,49 @@ cite { font-style: normal; }
 .site-footer { border-top: var(--border) solid var(--rule); padding: 1.25rem 0 2.5rem; font-size: .9rem; line-height: 1.55; color: var(--muted); }
 .site-footer p { margin: 0 0 var(--s1); max-width: none; }
 
+/* Migas de pan (todas las páginas salvo la portada). El separador es decorativo: texto alternativo vacío. */
+.crumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .5rem; list-style: none; margin: 0 0 var(--s2); padding: 0; font: 500 .9375rem/1.4 var(--display); }
+.crumbs li + li::before { content: "/" / ""; margin-right: .5rem; color: var(--rule); }
+.crumbs a { display: inline-block; min-height: 24px; padding: .1rem 0; }
+.crumbs a[aria-current="page"] { color: var(--muted); text-decoration: none; }
+
+/* Regla bajo el H1 de las páginas interiores. */
+main > h1, main > article > h1 { padding-bottom: var(--s2); border-bottom: 4px solid var(--ink); margin-bottom: var(--s3); }
+
+/* Secciones en dos columnas: H2 a la izquierda, cuerpo a la derecha (5:7). Lo que no es .sec-body ocupa el ancho completo.
+   Encima de cada H2, el píxel: 16 px (dos módulos del ritmo de 8), en el color de acento. Con borde, para que se vea en forced-colors. */
+.sec { margin-top: var(--s6); }
+.sec > h2 { margin: 0 0 var(--s2); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem); line-height: 1.1; letter-spacing: -.02em; }
+.sec > h2::before { content: ""; display: block; width: 16px; height: 16px; border: 8px solid var(--accent); margin-bottom: var(--s2); }
+.sec-body > :last-child { margin-bottom: 0; }
+@media (min-width: 56rem) {
+  .sec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s3) var(--s4); align-items: start; }
+  .sec > h2 { margin: 0; }
+  .sec > :not(h2):not(.sec-body) { grid-column: 1 / -1; }
+  .sec-body { padding-top: calc(16px + var(--s2)); }
+}
+.sec.faq h3:first-child { margin-top: 0; }
+
+/* Barra de trayectoria (layouts/_partials/timeline.html). Ancho de cada bloque = meses. Etiquetas ocultas en bloques estrechos. */
+.tl { margin: var(--s4) 0 0; }
+.tl-bar { display: flex; gap: 2px; min-height: 7rem; }
+.tl-seg, .tl-gap { flex: 1 1 0; min-width: 0; }
+.tl-seg { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s1); padding: .6rem .7rem; background: var(--muted); color: var(--bg); overflow: hidden; }
+.tl-acc { background: var(--accent); color: var(--on-accent); }
+.tl-ink { background: var(--ink); color: var(--bg); }
+.tl-gap { border: 2px dashed var(--rule); }
+.tl-name { font: 700 .9375rem/1.2 var(--display); }
+.tl-when { font: 400 1rem/1.2 var(--pixel); text-transform: uppercase; }
+@container (max-width: 7.5rem) { .tl-when { display: none; } .tl-name { font-size: .8125rem; overflow-wrap: anywhere; } }
+@container (max-width: 3.5rem) { .tl-name { display: none; } }
+@media (max-width: 40rem) { .tl-seg { padding: .5rem; } }
+.tl-axis { display: flex; justify-content: space-between; margin-top: .35rem; font-size: .875rem; color: var(--muted); }
+
 @media print {
   body { background: #fff; color: #000; padding: 0; }
   .site-header nav, .skip, .drop { display: none; }
   a { color: #000; }
   .btn-cta { box-shadow: none; background: none; color: #000; }
   .panel, .scoreboard li { border-color: #000; }
+  .tl { display: none; }
 }

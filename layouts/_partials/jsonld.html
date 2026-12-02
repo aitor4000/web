@@ -67,6 +67,19 @@
   {{- $page = merge $page (dict "about" (dict "@id" $personID)) -}}
 {{- end -}}
 
+{{- /* Migas de pan: mismos nombres y URL que layouts/_partials/breadcrumbs.html. */ -}}
+{{- $bc := dict -}}
+{{- if not .IsHome -}}
+  {{- $bcID := printf "%s#breadcrumb" .Permalink -}}
+  {{- $items := slice -}}
+  {{- range $i, $a := .Ancestors.Reverse -}}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" (cond $a.IsHome (i18n "home") $a.Title) "item" $a.Permalink) -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" .Title "item" .Permalink) -}}
+  {{- $bc = dict "@type" "BreadcrumbList" "@id" $bcID "itemListElement" $items -}}
+  {{- $page = merge $page (dict "breadcrumb" (dict "@id" $bcID)) -}}
+{{- end -}}
+
 {{- $graph := slice $website $person $page -}}
 
 {{- /* Portada: las obras principales, con los mismos @id que en /libro/ y /juegos/, para que quien lea solo la portada las reciba. */ -}}
@@ -147,4 +160,5 @@
   {{- $graph = (slice $website $person $page $series) | append $games -}}
 {{- end -}}
 
+{{- with $bc -}}{{- $graph = $graph | append . -}}{{- end }}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

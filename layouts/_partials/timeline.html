@@ -1,0 +1,52 @@
+{{- /* Barra de trayectoria: un bloque por organización, de ancho proporcional a los meses (data/experience.yaml).
+       Empieza en site.Params.timelineFrom (AAAA-MM): se omiten los puestos que terminan ese mes o antes y se recorta el que lo cruza.
+       Los puestos consecutivos en la misma organización se funden en un bloque. Huecos de 3 meses o más, con borde discontinuo.
+       Decorativa (aria-hidden): las fechas exactas están en la lista de experiencia, que es la fuente para lectores y agentes. */ -}}
+{{- $nowM := add (mul now.Year 12) (int now.Month) -}}
+{{- $fromM := 0 -}}
+{{- with site.Params.timelineFrom -}}{{- $f := time.AsTime (printf "%s-01" .) -}}{{- $fromM = add (mul $f.Year 12) (int $f.Month) -}}{{- end -}}
+{{- $sc := newScratch -}}
+{{- range hugo.Data.experience -}}
+  {{- if .start -}}
+    {{- $name := partial "tr.html" .organization -}}
+    {{- $s := time.AsTime (printf "%s-01" .start) -}}
+    {{- $sm := add (mul $s.Year 12) (int $s.Month) -}}
+    {{- $em := $nowM -}}
+    {{- $cur := true -}}
+    {{- with .end -}}{{- $e := time.AsTime (printf "%s-01" .) -}}{{- $em = add (mul $e.Year 12) (int $e.Month) -}}{{- $cur = false -}}{{- end -}}
+    {{- if gt $em $fromM -}}
+    {{- $sm = math.Max $sm $fromM | int -}}
+    {{- with index ($sc.Get "orgs" | default dict) $name -}}
+      {{- $sm = math.Min $sm .s | int -}}
+      {{- $em = math.Max $em .e | int -}}
+      {{- $cur = or $cur .cur -}}
+    {{- end -}}
+    {{- $sc.SetInMap "orgs" $name (dict "name" $name "s" $sm "e" $em "cur" $cur) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $sc.Get "orgs" -}}
+{{- $list := sort . "s" -}}
+{{- $first := index $list 0 -}}
+<div class="tl" aria-hidden="true">
+  <div class="tl-bar">
+    {{- $prevE := 0 -}}
+    {{- range $list -}}
+    {{- $gap := sub .s $prevE -}}
+    {{- if and $prevE (ge $gap 3) }}
+    <div class="tl-gap" style="flex-grow: {{ $gap }}"></div>
+    {{- end -}}
+    {{- $m := sub .e .s | math.Max 1 | int -}}
+    {{- $sy := div (sub .s 1) 12 -}}
+    {{- $ey := div (sub .e 1) 12 -}}
+    {{- $tone := cond .cur "tl-acc" (cond (ge $m 24) "tl-ink" "tl-mut") }}
+    <div class="tl-seg {{ $tone }}" style="flex-grow: {{ $m }}">
+      <span class="tl-name">{{ .name }}</span>
+      <span class="tl-when">{{ if .cur }}{{ i18n "current" }} {{ $sy }}{{ else if eq $sy $ey }}{{ $sy }}{{ else }}{{ $sy }} {{ i18n "dateTo" }} {{ $ey }}{{ end }}</span>
+    </div>
+    {{- $prevE = .e -}}
+    {{- end }}
+  </div>
+  <div class="tl-axis"><span>{{ div (sub $first.s 1) 12 }}</span><span>{{ now.Year }}</span></div>
+</div>
+{{- end -}}

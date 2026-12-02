@@ -1,0 +1,10 @@
+{{- /* Luminancia relativa WCAG 2.2 de un color #rrggbb. Uso: partial "lum.html" "#00626b". */ -}}
+{{- $h := strings.TrimPrefix "#" . -}}
+{{- $w := slice 0.2126 0.7152 0.0722 -}}
+{{- $sum := 0.0 -}}
+{{- range $i, $k := slice 0 2 4 -}}
+  {{- $v := div (float (int (printf "0x%s" (substr $h $k 2)))) 255.0 -}}
+  {{- if le $v 0.04045 -}}{{- $v = div $v 12.92 -}}{{- else -}}{{- $v = math.Pow (div (add $v 0.055) 1.055) 2.4 -}}{{- end -}}
+  {{- $sum = add $sum (mul $v (index $w $i)) -}}
+{{- end -}}
+{{- return $sum -}}

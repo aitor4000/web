@@ -1,0 +1,9 @@
+{{- /* Migas de pan visibles. Los mismos nombres y URL que el BreadcrumbList de jsonld.html. No se pintan en la portada. */ -}}
+<nav class="crumbs" aria-label="{{ i18n "breadcrumb" }}">
+  <ol>
+    {{- range .Ancestors.Reverse }}
+    <li><a href="{{ .RelPermalink }}">{{ if .IsHome }}{{ i18n "home" }}{{ else }}{{ .Title }}{{ end }}</a></li>
+    {{- end }}
+    <li><a href="{{ .RelPermalink }}" aria-current="page">{{ .Title }}</a></li>
+  </ol>
+</nav>

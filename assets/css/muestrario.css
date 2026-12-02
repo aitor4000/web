@@ -1,0 +1,21 @@
+/* Muestrario interno (layouts/muestrario.html). Solo se incrusta en esa página, que es un borrador. */
+code { font: .95em ui-monospace, Menlo, Consolas, monospace; }
+.sw-mode { grid-column: 1 / -1; padding: var(--s2); border: var(--border) solid var(--rule); margin-top: var(--s2); }
+.sw-row { display: flex; flex-wrap: wrap; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.sw { flex: 1 1 0; min-width: 5.5rem; min-height: 9rem; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s1); padding: .6rem .7rem; }
+.sw-role { font: 500 .8125rem/1.25 var(--display); }
+.sw-foot { display: flex; flex-direction: column; gap: .15rem; }
+.sw-hex { font: 700 .875rem/1.2 var(--display); letter-spacing: .02em; }
+.sw-ratio { font: 700 .875rem/1.2 var(--display); }
+.spec { grid-column: 1 / -1; display: grid; grid-template-columns: 10rem 1fr; gap: var(--s2) var(--s3); align-items: baseline; margin: 0; }
+.spec dt { font-size: .875rem; color: var(--muted); }
+.spec dd { margin: 0; }
+.spec-flat { margin: 0; }
+.spec-hero { font: 700 clamp(2.5rem, 11vw, 3.75rem)/1 var(--display); letter-spacing: -.03em; }
+.spec-h1 { font: 700 clamp(2rem, 7vw, 2.75rem)/1.05 var(--display); letter-spacing: -.025em; }
+.spec-h2 { font: 700 clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem)/1.1 var(--display); letter-spacing: -.02em; }
+.spec-grid { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.spec-cell { background: var(--surface); border: var(--border) solid var(--rule); padding: var(--s2); }
+.spec-cell > :last-child { margin-bottom: 0; }
+.spec-drops { display: flex; align-items: end; gap: var(--s3); }
+.spec-px { display: block; width: 16px; height: 16px; border: 8px solid var(--accent); }

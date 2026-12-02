@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{- /* Muestrario interno de «Panel de planta». Borrador (content/es/muestrario.md, draft: true): solo con `hugo server -D`.
+       Los colores se leen de assets/css/main.css; el ancho de cada muestra es su peso de uso. */ -}}
+{{- $css := (resources.Get "css/main.css").Content -}}
+{{- $modes := slice $css -}}
+{{- $roles := slice
+  (dict "t" "bg" "role" "Fondo de página" "w" 32)
+  (dict "t" "surface" "role" "Paneles y tarjetas" "w" 22)
+  (dict "t" "ink" "role" "Texto principal" "w" 16)
+  (dict "t" "muted" "role" "Texto secundario" "w" 9)
+  (dict "t" "accent" "role" "Acento: enlaces, botón, píxel" "w" 9)
+  (dict "t" "rule" "role" "Bordes y separadores" "w" 6)
+  (dict "t" "hud" "role" "Marcador, solo cifras" "w" 3)
+  (dict "t" "amber" "role" "Aviso" "w" 3) -}}
+<h1>{{ .Title }}</h1>
+<p class="lead">Tokens de <code>main.css</code> con su rol, su peso de uso y su contraste. Página de borrador: no se publica.</p>
+
+<section class="sec" aria-labelledby="h-color">
+  <h2 id="h-color">Color</h2>
+  <div class="sec-body"><p>El ancho de cada muestra es su peso de uso en una página tipo. La cifra es el contraste sobre el fondo; en el fondo, el del texto principal.</p></div>
+  {{- range $i, $mode := $modes }}
+  {{- $tok := dict -}}
+  {{- range $roles -}}
+    {{- $t := .t -}}
+    {{- $m := findRESubmatch (printf `--%s:\s*(#[0-9a-fA-F]{6})` $t) $mode 1 -}}
+    {{- with $m -}}{{- $tok = merge $tok (dict $t (index (index . 0) 1)) -}}{{- end -}}
+  {{- end -}}
+  {{- $bgL := partial "lum.html" $tok.bg -}}
+  {{- $inkL := partial "lum.html" $tok.ink -}}
+  <div class="sw-mode" style="{{ printf "background:%s;color:%s" $tok.bg $tok.ink | safeCSS }}">
+    <p class="px" style="{{ printf "color:%s" $tok.accent | safeCSS }}">Paleta</p>
+    <ul class="sw-row">
+      {{- range $roles }}
+      {{- $hex := index $tok .t -}}
+      {{- $L := partial "lum.html" $hex -}}
+      {{- $ref := cond (eq .t "bg") $inkL $bgL -}}
+      {{- $ratio := div (add (math.Max $L $ref) 0.05) (add (math.Min $L $ref) 0.05) -}}
+      {{- $cInk := div (add (math.Max $L $inkL) 0.05) (add (math.Min $L $inkL) 0.05) -}}
+      {{- $cBg := div (add (math.Max $L $bgL) 0.05) (add (math.Min $L $bgL) 0.05) -}}
+      {{- $fg := cond (ge $cInk $cBg) $tok.ink $tok.bg -}}
+      {{- $edge := cond (lt $cBg 1.5) (printf ";box-shadow:inset 0 0 0 2px %s" $tok.rule) "" }}
+      <li class="sw" style="{{ printf "flex-grow:%d;background:%s;color:%s%s" .w $hex $fg $edge | safeCSS }}">
+        <span class="sw-role">{{ .role }}</span>
+        <span class="sw-foot"><span class="sw-hex">{{ upper $hex }}</span><span class="sw-ratio">{{ lang.FormatNumber 2 $ratio }}:1</span></span>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</section>
+
+<section class="sec" aria-labelledby="h-type">
+  <h2 id="h-type">Tipografía</h2>
+  <div class="sec-body">
+    <p>Space Grotesk 500 y 700 para títulos e interfaz; Silkscreen solo en etiquetas de hasta tres palabras, a 16 px o más; texto corrido en la sans del sistema. Escala 1,2 sobre 17 px.</p>
+  </div>
+  <dl class="spec">
+    <dt>Nombre, portada</dt><dd><span class="spec-hero">Aitor Rioja</span></dd>
+    <dt>H1</dt><dd><span class="spec-h1">Trayectoria</span></dd>
+    <dt>H2 de sección</dt><dd><span class="spec-h2">Cómo lo hace</span></dd>
+    <dt>H3</dt><dd><h3 class="spec-flat">Título de tercer nivel</h3></dd>
+    <dt>Entradilla</dt><dd><p class="lead spec-flat">Entradilla de muestra, en una o dos líneas, bajo el H1 de la página.</p></dd>
+    <dt>Texto</dt><dd><p class="spec-flat">Texto corrido de muestra en la sans del sistema, con la medida de línea de la web.</p></dd>
+    <dt>Secundario</dt><dd><p class="bio spec-flat">Última modificación: 2 de diciembre de 2026.</p></dd>
+    <dt>Etiqueta de píxel</dt><dd><p class="px spec-flat">Etiqueta corta</p></dd>
+  </dl>
+</section>
+
+<section class="sec" aria-labelledby="h-comp">
+  <h2 id="h-comp">Componentes</h2>
+  <div class="sec-body"><p>Los mismos estilos que usan las páginas publicadas.</p></div>
+  <div class="spec-grid">
+    <div class="spec-cell"><p class="px">Botón</p><p><a class="btn-cta" href="#h-comp">Botón principal</a></p></div>
+    <div class="spec-cell"><p class="px">Marcador</p>
+      <ul class="scoreboard"><li><b>00</b><span>cifra de muestra</span></li><li><b>00</b><span>cifra de muestra</span></li><li><b>0000</b><span>cifra de muestra</span></li></ul>
+    </div>
+    <div class="spec-cell"><p class="px">Etiquetas</p><ul class="tags"><li>Prompting</li><li>Venta técnica B2B</li><li>Tratamiento de agua</li></ul></div>
+    <div class="spec-cell"><p class="px">Migas</p><nav class="crumbs" aria-label="Ejemplo de migas"><ol><li><a href="#h-comp">Inicio</a></li><li><a href="#h-comp" aria-current="page">Trayectoria</a></li></ol></nav></div>
+    <div class="spec-cell"><p class="px">Píxel y gota</p><p class="spec-drops"><span class="spec-px"></span>{{ partial "drop.html" 24 }}{{ partial "drop.html" 40 }}{{ partial "drop.html" 56 }}</p></div>
+    <div class="spec-cell panel"><div class="panel-top">{{ partial "drop.html" 40 }}<div><p class="px">Etiqueta</p><h3>Panel</h3></div></div><p>Panel de prueba con la gota a 40 px.</p></div>
+  </div>
+</section>
+{{ end }}

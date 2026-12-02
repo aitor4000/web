@@ -26,17 +26,17 @@
   </ul>
 </section>
 
-<section aria-labelledby="h-why">
+<section class="sec" aria-labelledby="h-why">
   <h2 id="h-why">{{ partial "tr.html" $h.why.title }}</h2>
-  <p>{{ partial "tr.html" $h.why.text | markdownify }}</p>
+  <div class="sec-body"><p>{{ partial "tr.html" $h.why.text | markdownify }}</p></div>
 </section>
 
-<section aria-labelledby="h-how">
+<section class="sec" aria-labelledby="h-how">
   <h2 id="h-how">{{ partial "tr.html" $h.how.title }}</h2>
-  <p>{{ partial "tr.html" $h.how.text | markdownify }}</p>
+  <div class="sec-body"><p>{{ partial "tr.html" $h.how.text | markdownify }}</p></div>
 </section>
 
-<section aria-labelledby="h-proofs">
+<section class="sec" aria-labelledby="h-proofs">
   <h2 id="h-proofs">{{ partial "tr.html" $h.proofs.title }}</h2>
   <ul class="panels">
     {{- range $it := $h.proofs.items }}
@@ -54,8 +54,9 @@
   </ul>
 </section>
 
-<section aria-labelledby="h-talks">
+<section class="sec" aria-labelledby="h-talks">
   <h2 id="h-talks">{{ partial "tr.html" $h.talks.title }}</h2>
+  <div class="sec-body">
   <p>{{ partial "tr.html" $h.talks.intro }}</p>
   <ul class="topics">
     {{ range $h.talks.topics }}<li>{{ partial "tr.html" . }}</li>
@@ -63,20 +64,24 @@
   </ul>
   <p><a class="btn-cta" href="{{ $mailto }}">{{ partial "tr.html" $h.cta.button }}</a></p>
   <p class="cta-note">{{ partial "tr.html" $h.cta.note }} <a href="mailto:{{ $p.email }}">{{ $p.email }}</a>. {{ partial "tr.html" $h.talks.also }} {{ range $i, $l := $p.links }}{{ if $i }} · {{ end }}<a class="u-url"{{ if $l.rel_me }} rel="me"{{ end }} href="{{ $l.url }}">{{ $l.network }}</a>{{ end }}.</p>
+  </div>
 </section>
 
-<section class="faq" aria-labelledby="h-faq">
+<section class="sec faq" aria-labelledby="h-faq">
   <h2 id="h-faq">{{ partial "tr.html" $h.faq.title }}</h2>
+  <div class="sec-body">
   {{ range $h.faq.items }}
   <h3>{{ partial "tr.html" .q }}</h3>
   <p>{{ partial "tr.html" .a | markdownify }}</p>
   {{ end }}
+  </div>
 </section>
 </div>
 
 {{ with sort hugo.Data.milestones "date" "desc" }}
-<section aria-labelledby="h-hitos">
+<section class="sec" aria-labelledby="h-hitos">
   <h2 id="h-hitos">{{ i18n "latestMilestones" }}</h2>
+  <div class="sec-body">
   <ul class="plain">
     {{ range first 3 . }}
     <li>
@@ -86,6 +91,7 @@
     {{ end }}
   </ul>
   <p><a href="{{ with site.GetPage "hitos" }}{{ .RelPermalink }}{{ end }}">{{ i18n "allMilestones" }}</a></p>
+  </div>
 </section>
 {{ end }}
 {{ end }}

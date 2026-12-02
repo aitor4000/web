@@ -2,10 +2,12 @@
 {{ $p := hugo.Data.profile }}
 <h1>{{ .Title }}</h1>
 <p class="lead">{{ partial "tr.html" $p.headline }}</p>
+{{ partial "timeline.html" . }}
 
 {{ with hugo.Data.experience }}
-<section aria-labelledby="h-exp">
+<section class="sec" aria-labelledby="h-exp">
   <h2 id="h-exp">{{ i18n "experience" }}</h2>
+  <div class="sec-body">
   {{ range . }}
   {{ $e := . }}
   <article class="entry">
@@ -16,12 +18,14 @@
     </div>
   </article>
   {{ end }}
+  </div>
 </section>
 {{ end }}
 
 {{ with hugo.Data.education }}
-<section aria-labelledby="h-edu">
+<section class="sec" aria-labelledby="h-edu">
   <h2 id="h-edu">{{ i18n "education" }}</h2>
+  <div class="sec-body">
   {{ range . }}
   <article class="entry">
     <p class="when">{{ with .start }}{{ . }}{{ end }}{{ with .end }} {{ i18n "dateTo" }} {{ . }}{{ end }}</p>
@@ -31,12 +35,14 @@
     </div>
   </article>
   {{ end }}
+  </div>
 </section>
 {{ end }}
 
 {{ with hugo.Data.credentials }}
-<section aria-labelledby="h-cred">
+<section class="sec" aria-labelledby="h-cred">
   <h2 id="h-cred">{{ i18n "credentials" }}</h2>
+  <div class="sec-body">
   {{ range . }}
   {{ $c := . }}
   <article class="entry">
@@ -47,31 +53,38 @@
     </div>
   </article>
   {{ end }}
+  </div>
 </section>
 {{ end }}
 
-<section aria-labelledby="h-know">
+<section class="sec" aria-labelledby="h-know">
   <h2 id="h-know">{{ i18n "knowsAbout" }}</h2>
+  <div class="sec-body">
   <ul class="tags">
     {{ range $p.knowsAbout }}<li>{{ partial "tr.html" . }}</li>
     {{ end }}
   </ul>
+  </div>
 </section>
 
-<section aria-labelledby="h-lang">
+<section class="sec" aria-labelledby="h-lang">
   <h2 id="h-lang">{{ i18n "languages" }}</h2>
+  <div class="sec-body">
   <ul class="tags">
     {{ range $p.languages }}<li>{{ partial "tr.html" .name }}</li>
     {{ end }}
   </ul>
+  </div>
 </section>
 
-<section aria-labelledby="h-prof">
+<section class="sec" aria-labelledby="h-prof">
   <h2 id="h-prof">{{ i18n "profiles" }}</h2>
+  <div class="sec-body">
   <ul class="plain">
     {{ range $p.links }}<li><a{{ if .rel_me }} rel="me"{{ end }} href="{{ .url }}">{{ .network }}</a></li>
     {{ end }}
     <li><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></li>
   </ul>
+  </div>
 </section>
 {{ end }}
