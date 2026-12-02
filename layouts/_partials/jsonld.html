@@ -4,6 +4,8 @@
 {{- $siteID := printf "%s/#website" $base -}}
 {{- $lang := site.Language.Lang -}}
 {{- $mod := partial "lastmod.html" . -}}
+{{- $isArticle := and .IsPage (eq .Section "articulos") -}}
+{{- if $isArticle -}}{{- $mod = .Lastmod.Format "2006-01-02T15:04:05Z07:00" -}}{{- end -}}
 {{- $p := hugo.Data.profile -}}
 
 {{- $person := dict
@@ -158,6 +160,40 @@
     "hasPart" $parts -}}
   {{- $page = merge $page (dict "mainEntity" (dict "@id" $seriesID)) -}}
   {{- $graph = (slice $website $person $page $series) | append $games -}}
+{{- end -}}
+
+{{- /* Artículos: Blog en la portada de la sección y BlogPosting en cada artículo, con @id estables y el autor como #person. */ -}}
+{{- $blogID := "" -}}
+{{- with site.GetPage "articulos" -}}{{- $blogID = printf "%s#blog" .Permalink -}}{{- end -}}
+{{- if and (eq .Kind "section") (eq .Section "articulos") -}}
+  {{- $posts := slice -}}
+  {{- range .RegularPages.ByDate.Reverse -}}{{- $posts = $posts | append (dict "@id" (printf "%s#article" .Permalink)) -}}{{- end -}}
+  {{- $blog := dict "@type" "Blog" "@id" $blogID "name" .Title "description" .Description "url" .Permalink "inLanguage" $lang "author" (dict "@id" $personID) "publisher" (dict "@id" $personID) "license" site.Params.licenseContent -}}
+  {{- with $posts -}}{{- $blog = merge $blog (dict "blogPost" .) -}}{{- end -}}
+  {{- $page = merge $page (dict "@type" "CollectionPage" "mainEntity" (dict "@id" $blogID)) -}}
+  {{- $graph = slice $website $person $page $blog -}}
+{{- end -}}
+{{- if $isArticle -}}
+  {{- $artID := printf "%s#article" .Permalink -}}
+  {{- $art := dict
+    "@type" "BlogPosting" "@id" $artID
+    "headline" .Title
+    "description" .Description
+    "url" .Permalink
+    "inLanguage" $lang
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" $mod
+    "author" (dict "@id" $personID)
+    "publisher" (dict "@id" $personID)
+    "license" site.Params.licenseContent
+    "mainEntityOfPage" (dict "@id" (printf "%s#webpage" .Permalink))
+    "isPartOf" (dict "@id" $blogID) -}}
+  {{- with .Params.tags -}}{{- $art = merge $art (dict "keywords" (delimit . ", ")) -}}{{- end -}}
+  {{- $tr := slice -}}
+  {{- range .Translations -}}{{- $tr = $tr | append (dict "@id" (printf "%s#article" .Permalink)) -}}{{- end -}}
+  {{- with $tr -}}{{- $art = merge $art (dict "workTranslation" .) -}}{{- end -}}
+  {{- $page = merge $page (dict "mainEntity" (dict "@id" $artID)) -}}
+  {{- $graph = slice $website $person $page $art -}}
 {{- end -}}
 
 {{- with $bc -}}{{- $graph = $graph | append . -}}{{- end }}

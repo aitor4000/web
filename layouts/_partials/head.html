@@ -12,7 +12,7 @@
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
-{{ if site.Params.noindex }}<meta name="robots" content="noindex">{{ end }}
+{{ if or site.Params.noindex (and (eq .Kind "section") (eq .Section "articulos") (not .RegularPages)) }}<meta name="robots" content="noindex">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
 {{ end }}
@@ -22,8 +22,12 @@
 {{ with site.Home.OutputFormats.Get "resume" }}<link rel="alternate" type="application/json" title="JSON Resume" href="{{ .Permalink }}">{{ end }}
 {{ with site.Home.OutputFormats.Get "llms" }}<link rel="alternate" type="text/plain" title="llms.txt" href="{{ .Permalink }}">{{ end }}
 {{ with site.GetPage "hitos" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ i18n "feedTitle" }}" href="{{ .Permalink }}">{{ end }}{{ end }}
+{{ with site.GetPage "articulos" }}{{ if .RegularPages }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ i18n "articlesFeedTitle" }}" href="{{ .Permalink }}">{{ end }}{{ end }}{{ end }}
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:type" content="website">
+{{ if and .IsPage (eq .Section "articulos") }}<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{ else }}<meta property="og:type" content="website">{{ end }}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">

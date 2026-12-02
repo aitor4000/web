@@ -28,12 +28,24 @@
 
 ## {{ if $es }}Secciones{{ else }}Sections{{ end }}
 
+{{ $arts := (where site.RegularPages "Section" "articulos").ByDate.Reverse -}}
 {{ range site.Menus.main -}}
+{{ if or (ne .Identifier "articulos") (ge (len $arts) site.Params.articlesMin) -}}
 - [{{ .Name }}]({{ .Page.Permalink }}): {{ .Page.Description }}
+{{ end -}}
 {{ end -}}
 - [JSON Resume]({{ (site.Home.OutputFormats.Get "resume").Permalink }}): {{ if $es }}trayectoria en formato JSON Resume.{{ else }}career in JSON Resume format.{{ end }}
 {{ with site.GetPage "hitos" }}{{ with .OutputFormats.Get "rss" }}- [{{ i18n "feedTitle" }}]({{ .Permalink }}): RSS.
-{{ end }}{{ end }}
+{{ end }}{{ end }}{{ if ge (len $arts) site.Params.articlesMin -}}
+{{ with site.GetPage "articulos" -}}
+{{ with .OutputFormats.Get "rss" }}- [{{ i18n "articlesFeedTitle" }}]({{ .Permalink }}): RSS.
+{{ end }}
+## {{ .Title }}
+
+{{ range $arts }}- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}): {{ .Description }}
+{{ end }}
+{{ end -}}
+{{ end }}
 ## {{ partial "tr.html" $h.faq.title }}
 {{ range $h.faq.items }}
 ### {{ partial "tr.html" .q }}

@@ -175,3 +175,18 @@ main > h1, main > article > h1 { padding-bottom: var(--s2); border-bottom: 4px s
   .panel, .scoreboard li { border-color: #000; }
   .tl { display: none; }
 }
+
+/* Artículos */
+.articles { list-style: none; margin: var(--s3) 0 var(--s2); padding: 0; }
+.articles li { border-top: var(--border) solid var(--rule); padding-top: var(--s2); margin-bottom: var(--s3); }
+.articles h2 { font-size: var(--fs-1); margin: 0 0 .25rem; }
+.articles .meta, .articles p { margin-bottom: var(--s1); }
+.prose { max-width: var(--measure); }
+.prose h2 { font-size: var(--fs-1); margin: var(--s4) 0 var(--s1); }
+.prose h3 { font-size: var(--fs-0); margin: var(--s3) 0 var(--s1); }
+.prose ul, .prose ol { padding-left: 1.25rem; margin: 0 0 var(--s2); }
+.prose li { margin-bottom: .35rem; }
+.prose li::marker { color: var(--accent); }
+.prose blockquote { margin: 0 0 var(--s2); padding: .25rem 0 .25rem 1rem; border-left: var(--border) solid var(--accent); color: var(--muted); }
+.prose img { max-width: 100%; height: auto; border: var(--border) solid var(--rule); }
+.prose code { font: .95em ui-monospace, Menlo, Consolas, monospace; }

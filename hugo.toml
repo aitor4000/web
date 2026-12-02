@@ -20,6 +20,8 @@ disableKinds = ["taxonomy", "term"]
   repo = "https://github.com/aitor4000/web"
   # Primer mes de la barra de trayectoria (layouts/_partials/timeline.html). Los puestos anteriores solo figuran en la lista.
   timelineFrom = "2016-11"
+  # Artículos necesarios para que la sección aparezca en el menú y en llms.txt.
+  articlesMin = 3
 
 [markup.goldmark.renderer]
   unsafe = false
@@ -47,6 +49,8 @@ disableKinds = ["taxonomy", "term"]
   locale = "es-ES"
   weight = 1
   contentDir = "content/es"
+  [languages.es.permalinks.page]
+    articulos = "/articulos/:slug/"
   [[languages.es.menus.main]]
     name = "Trayectoria"
     pageRef = "/cv"
@@ -55,6 +59,11 @@ disableKinds = ["taxonomy", "term"]
     name = "Hitos"
     pageRef = "/hitos"
     weight = 20
+  [[languages.es.menus.main]]
+    name = "Artículos"
+    identifier = "articulos"
+    pageRef = "/articulos"
+    weight = 25
   [[languages.es.menus.main]]
     name = "Libro"
     pageRef = "/libro"
@@ -69,6 +78,11 @@ disableKinds = ["taxonomy", "term"]
   locale = "en-GB"
   weight = 2
   contentDir = "content/en"
+  # Artículos: la carpeta es común a los dos idiomas (enlaza las traducciones); la URL inglesa se traduce aquí.
+  [languages.en.permalinks.section]
+    articulos = "/articles/"
+  [languages.en.permalinks.page]
+    articulos = "/articles/:slug/"
   [[languages.en.menus.main]]
     name = "Career"
     pageRef = "/cv"
@@ -77,6 +91,11 @@ disableKinds = ["taxonomy", "term"]
     name = "Milestones"
     pageRef = "/hitos"
     weight = 20
+  [[languages.en.menus.main]]
+    name = "Articles"
+    identifier = "articulos"
+    pageRef = "/articulos"
+    weight = 25
   [[languages.en.menus.main]]
     name = "Book"
     pageRef = "/libro"

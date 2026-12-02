@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile -}}
+<article class="h-entry article">
+  <h1 class="p-name">{{ .Title }}</h1>
+  <p class="meta">
+    {{ i18n "articleBy" }} <a class="p-author h-card" href="{{ site.Home.Permalink }}">{{ $p.name }}</a>
+    <span>{{ i18n "articlePublished" }} <a class="u-url" href="{{ .Permalink }}"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_long" .Date }}</time></a></span>
+    {{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}<span>{{ i18n "updated" }} <time class="dt-updated" datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ time.Format ":date_long" .Lastmod }}</time></span>{{ end }}
+  </p>
+  <p class="lead p-summary">{{ .Description }}</p>
+  <div class="e-content prose">
+    {{ .Content }}
+  </div>
+  {{ with .Params.tags }}<ul class="tags">{{ range . }}<li class="p-category">{{ . }}</li>{{ end }}</ul>{{ end }}
+  {{ with .Params.syndication }}<p class="meta">{{ i18n "articleSyndication" }}: {{ range $i, $u := . }}{{ if $i }}, {{ end }}<a class="u-syndication" rel="syndication" href="{{ $u }}">{{ (urls.Parse $u).Host | strings.TrimPrefix "www." }}</a>{{ end }}</p>{{ end }}
+</article>
+{{ with .CurrentSection }}<p><a href="{{ .RelPermalink }}">{{ i18n "articlesAll" }}</a></p>{{ end }}
+{{ end }}

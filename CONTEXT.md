@@ -89,7 +89,7 @@ Los cuatro juegos Water Wars y sus portadas son de Aitor Rioja, que tiene los de
 Versión 2.1 (noviembre de 2026) en `static/libro/aitor-rioja-charlando-con-la-ia.pdf`. Respecto a la 1.0 (octubre de 2025): las lecciones 1 a 3 se funden en «Anatomía de un buen prompt», se añade la lección 17 («Errores comunes y antipatrones») y una nota final; quedan 17 lecciones más la introducción. PDF con etiquetas de accesibilidad e idioma `es`. La URL del PDF no cambia entre versiones: se sustituye el archivo y se actualizan `version`, `date_modified`, `pages`, `size` y `size_bytes` en `data/book.yaml`. `datePublished` conserva la fecha de la primera edición; `dateModified`, la de la versión actual.
 
 ### 2026-11-28: Artefactos de build fuera del repo
-`.gitignore` excluye `public/`, `resources/` y `.hugo_build.lock`.
+`.gitignore` excluye `public/`, `resources/`, `.hugo_build.lock`, `.DS_Store` y los parches (`*.patch`, `*.diff`), para que un parche copiado a la raíz no entre en un commit.
 
 ### 2026-11-28: `alternateName` del libro
 El nodo `Book` usaba `alternativeName`, que no existe en schema.org; se corrige a `alternateName` (título y subtítulo).
@@ -156,6 +156,14 @@ Sustituye a la paleta oscura del 2026-11-29. `color-scheme: only light` en `:roo
 ### 2026-12-02: Muestrario
 `content/es/muestrario.md` (`draft: true`) con `layouts/muestrario.html`: muestras de la paleta leídas de `main.css`, con el contraste calculado en el build (`layouts/_partials/lum.html`), escala tipográfica y componentes. Ancho de cada muestra: peso de uso (fondo 32, paneles 22, texto 16, secundario 9, acento 9, bordes 6, marcador 3, aviso 3). Se ve solo con `hugo server -D` en `/muestrario/`; el workflow no compila borradores. Estilos en `assets/css/muestrario.css`, solo en esa página.
 
+### 2026-12-02: Sección de artículos
+`/articulos/` y `/en/articles/`. Una carpeta por artículo, con el mismo nombre en `content/es/articulos/` y `content/en/articulos/`, que es lo que enlaza las traducciones; la URL de cada idioma sale de `slug` (`permalinks` por idioma en `hugo.toml`). Plantillas en `layouts/articulos/`.
+- JSON-LD: `CollectionPage` con un `Blog` en la sección; `BlogPosting` por artículo con `author` y `publisher` → `#person`, `isPartOf` → `Blog` y `workTranslation` hacia la otra versión. Microformatos `h-entry`. RSS en `/articulos/index.xml`.
+- Fechas propias: `date` y `lastmod` de cada artículo alimentan su `BlogPosting`, `article:published_time`, `article:modified_time` y su `<lastmod>` en el sitemap. Excepción a la fecha única de `HUGO_LASTMOD`.
+- `params.articlesMin` (3): artículos necesarios para que la sección aparezca en el menú y en `llms.txt`. Sin artículos, la página de la sección lleva `noindex` y no entra en el sitemap.
+- `syndication`: URLs de copias del artículo en otras plataformas, marcadas como `u-syndication`.
+- Un artículo con `date` futura no se publica hasta el primer build posterior a esa fecha.
+
 ## Infraestructura
 
 **Registrador y DNS:** Porkbun. Nameservers `curitiba`, `fortaleza`, `maceio` y `salvador`, todos en `.ns.porkbun.com`.
@@ -203,7 +211,7 @@ assets/css/      main.css, incrustada en cada página; juegos.css, solo en /jueg
 content/es|en/   páginas mínimas por idioma; el contenido sale de data/
 data/            profile, home, experience, education, credentials, milestones, book, games (YAML)
 i18n/            textos de interfaz es y en
-layouts/         plantillas y parciales; JSON-LD en _partials/jsonld.html
+layouts/         plantillas y parciales; JSON-LD en _partials/jsonld.html; articulos/ para la sección de artículos
 scripts/         verificar.sh
 static/agente-colector/  página de la app agente-colector y su política de privacidad
 static/fonts/    Space Grotesk y Silkscreen en WOFF2 (OFL 1.1)
@@ -222,6 +230,7 @@ Todas salen de `data/` en el build y están en ambos idiomas (las del inglés ba
 | JSON Resume | `/resume.json` |
 | Resumen para modelos (apuesta sin estándar consolidado) | `/llms.txt` |
 | RSS de hitos | `/hitos/index.xml` |
+| Artículos (`BlogPosting`, `h-entry`) y su RSS | `/articulos/`, `/articulos/index.xml` |
 | Sitemap: índice con un archivo por idioma, con `hreflang` | `/sitemap.xml` |
 | `h-card` y enlaces `rel="me"` | portada |
 | Open Graph | `<head>` |
@@ -244,6 +253,20 @@ Se edita solo `data/`. Desde el móvil: GitHub, abrir el archivo, icono del láp
 
 Los hitos de tipo `award` alimentan `Person.award`. Los de tipo `certification` no generan credencial por sí solos: la credencial se declara en `data/credentials.yaml`, con `name`, `issuer`, `date` y `url` de verificación.
 
+**Artículo nuevo:** la misma carpeta en los dos idiomas, `content/es/articulos/AAAA-MM-slug/index.md` y `content/en/articulos/AAAA-MM-slug/index.md`, con las imágenes (WebP, sin metadatos) dentro de la carpeta.
+
+```yaml
+---
+title: "..."
+slug: "slug-en-este-idioma"
+description: "Resumen en una o dos frases."   # entradilla, meta description, RSS y llms.txt
+date: AAAA-MM-DD
+lastmod: AAAA-MM-DD     # solo si se corrige después
+tags: [etiqueta-1, etiqueta-2]
+syndication: []         # URLs de copias en otras plataformas
+---
+```
+
 **Juego nuevo:** añadir un bloque a `games` en `data/games.yaml` (campos `id`, `order`, `name`, `stage`, `genre`, `summary`, `controls`, `url`, `cover`, `cover_alt`) y su portada 480x720 en WebP, sin metadatos, en `static/img/juegos/`. Para cambiar el destacado, mover `featured: true` y dar `cover_wide` (960x540) al nuevo.
 
 **Portada:** `home.yaml` y los campos de `profile.yaml` (`tagline`, `headline`, `summary`, `bio`, `disambiguating`).
@@ -254,4 +277,13 @@ Los hitos de tipo `award` alimentan `Person.award`. Los de tipo `certification` 
 
 ## Migrar a otro host
 
-1. `hugo --gc --minify` genera en `public/` el sitio completo, servible por
+1. `hugo --gc --minify` genera en `public/` el sitio completo, servible por cualquier host estático.
+2. Publicar `public/` en el nuevo host y comprobarlo con la URL provisional que ofrezca.
+3. En Porkbun, sustituir los A y AAAA del apex y el CNAME de `www` por los valores del nuevo host, y configurar allí la redirección de `www` al apex.
+4. Comprobar con `scripts/verificar.sh` (ajustando los valores esperados).
+5. Solo cuando ningún registro apunte ya a GitHub: quitar el dominio en Settings → Pages y desactivar Pages. Hacerlo antes abre una ventana de toma del dominio. Mantener la verificación de cuenta mientras quede algún registro hacia GitHub.
+6. Sustituir el workflow por el despliegue del nuevo host y actualizar este archivo.
+
+## Qué no entra en el repo
+
+El repo y todo su historial son públicos: lo commiteado se considera publicado. No entran credenciales, borradores, notas personales, la dirección de destino del correo, información interna del empleador, datos del equipo local (usuario, nombre de máquina, rutas) ni razonamiento editorial o comercial (público objetivo, posicionamiento, motivos de copy, carencias). Tampoco en mensajes de commit ni en metadatos de archivos.
