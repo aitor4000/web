@@ -2,7 +2,7 @@
 
 Memoria técnica pública del proyecto: infraestructura, build, estructura de datos y procedimientos. Basta para reconstruir el sitio o llevarlo a otro host. No contiene credenciales, la dirección de destino del correo, notas personales, datos del equipo local ni razonamiento editorial o comercial; eso vive fuera del repo.
 
-Última actualización: 2026-12-02.
+Última actualización: 2026-12-04.
 
 ## Propósito
 
@@ -13,13 +13,13 @@ Web personal de Aitor Rioja. Sitio estático bilingüe (ES/EN), legible sin Java
 | Fase | Contenido | Estado |
 |---|---|---|
 | 0 | Decisiones previas | Hecha |
-| 1 | Repo, workflow, dominio, HTTPS y redirección de `www` | En curso (falta pasar `scripts/verificar.sh` completo) |
+| 1 | Repo, workflow, dominio, HTTPS y redirección de `www` | Hecha el 2026-12-02 (`scripts/verificar.sh` completo sin fallos) |
 | 2 | Esqueleto Hugo, esquema de `data/`, plantillas, JSON-LD, licencias REUSE | Hecha |
 | 3 | Contenido: CV, credenciales, hitos, libro, juegos | En curso (libro y juegos publicados; faltan hitos; credenciales vacías hasta que haya alguna emitida) |
 | 4 | Validación: `curl`, schema.org, Rich Results, Lighthouse, prueba con LLM | Hecha el 2026-11-29, salvo la prueba con un LLM con búsqueda, que espera a la indexación |
 | 5 | Google Search Console y Bing Webmaster Tools | Hecha el 2026-11-30 |
 | 6 | Identidad verificable: Bluesky, `rel="me"` recíprocos | Pendiente |
-| R | Rediseño de portada, juegos y Open Graph | En curso (secciones en dos columnas, migas, barra de trayectoria y solo modo claro el 2026-12-02; falta la página de caso de Water Wars) |
+| R | Rediseño de portada, juegos y Open Graph | En curso (ajuste visual publicado y validado el 2026-12-02; falta la página de caso de Water Wars) |
 
 ## Registro de decisiones
 
@@ -164,9 +164,18 @@ Sustituye a la paleta oscura del 2026-11-29. `color-scheme: only light` en `:roo
 - `syndication`: URLs de copias del artículo en otras plataformas, marcadas como `u-syndication`.
 - Un artículo con `date` futura no se publica hasta el primer build posterior a esa fecha.
 
+### 2026-12-02: Validación del ajuste visual y cierre de la Fase 1
+- validator.schema.org: 0 errores en `/cv/`, `/en/cv/`, `/libro/`, `/en/book/`, `/articulos/` y `/en/articles/` (`BreadcrumbList`, `CollectionPage` y `Blog`). Rich Results Test: rutas de exploración válidas en `/cv/` y `/libro/`.
+- Lighthouse (móvil) en `/cv/`: rendimiento 94, accesibilidad, buenas prácticas y SEO 100. `/articulos/` puntúa menos en SEO por su `noindex`, que es intencionado mientras no haya artículos.
+- `scripts/verificar.sh`: todo correcto. Aviso esperado en redes que filtran AAAA por el puerto 53; el script lo resuelve por DNS sobre HTTPS.
+- Espacio duro (U+00A0) entre cifra y `%` en `data/home.yaml`, para que no se partan entre líneas.
+
+### 2026-12-04: DNSSEC y bloqueo de transferencia
+«Porkbun DNSSEC» activado: Porkbun firma la zona (algoritmo 13, ECDSA P-256 con SHA-256) y publica el DS en el registro de `.com` (etiqueta de clave 2371, resumen SHA-256). Comprobado el mismo día: `dig +short DS aitorrioja.com` devuelve el DS, las respuestas llevan `RRSIG`, dns.google devuelve `AD: true` y RDAP de Verisign muestra `delegationSigned: true` y los estados `client transfer prohibited` y `client delete prohibited`. `scripts/verificar.sh` sin cambios. En redes que interceptan el puerto 53, `dig` puede no mostrar el flag `ad`; la validación se comprueba por DNS sobre HTTPS (`https://dns.google/resolve?name=aitorrioja.com&type=A`).
+
 ## Infraestructura
 
-**Registrador y DNS:** Porkbun. Nameservers `curitiba`, `fortaleza`, `maceio` y `salvador`, todos en `.ns.porkbun.com`.
+**Registrador y DNS:** Porkbun. Nameservers `curitiba`, `fortaleza`, `maceio` y `salvador`, todos en `.ns.porkbun.com`. Bloqueo de transferencia activo (`clientTransferProhibited` y `clientDeleteProhibited`). DNSSEC firmado por Porkbun, con el DS publicado en `.com`.
 
 **Zona DNS (estado objetivo):**
 
@@ -181,6 +190,7 @@ Sustituye a la paleta oscura del 2026-11-29. `color-scheme: only light` en `:roo
 | TXT | `_github-pages-challenge-aitor4000` | token de GitHub | Verificación de cuenta. No borrar |
 | TXT | apex | token de Google | Verificación de Search Console. No borrar |
 | CNAME | código de Bing | valor indicado por Bing | Verificación de Bing Webmaster Tools. No borrar |
+| DS (en `.com`, no en la zona) | apex | `2371 13 2 1A8B28AA…347DE036` | DNSSEC; Porkbun lo gestiona al activar «Porkbun DNSSEC». Desactivar antes de cambiar de nameservers |
 
 Ningún registro comodín.
 
@@ -279,7 +289,7 @@ syndication: []         # URLs de copias en otras plataformas
 
 1. `hugo --gc --minify` genera en `public/` el sitio completo, servible por cualquier host estático.
 2. Publicar `public/` en el nuevo host y comprobarlo con la URL provisional que ofrezca.
-3. En Porkbun, sustituir los A y AAAA del apex y el CNAME de `www` por los valores del nuevo host, y configurar allí la redirección de `www` al apex.
+3. Si DNSSEC está activo en Porkbun, desactivarlo y esperar a que el registro DS desaparezca (`dig +short DS aitorrioja.com` vacío) antes de cambiar de nameservers; si no, el dominio deja de resolver. En Porkbun, sustituir los A y AAAA del apex y el CNAME de `www` por los valores del nuevo host, y configurar allí la redirección de `www` al apex.
 4. Comprobar con `scripts/verificar.sh` (ajustando los valores esperados).
 5. Solo cuando ningún registro apunte ya a GitHub: quitar el dominio en Settings → Pages y desactivar Pages. Hacerlo antes abre una ventana de toma del dominio. Mantener la verificación de cuenta mientras quede algún registro hacia GitHub.
 6. Sustituir el workflow por el despliegue del nuevo host y actualizar este archivo.
