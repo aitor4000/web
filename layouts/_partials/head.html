@@ -44,4 +44,5 @@
 {{ partial "jsonld.html" . }}
 {{ $css := resources.Get "css/main.css" | minify }}<style>{{ $css.Content | safeCSS }}</style>
 {{ if eq .Layout "muestrario" }}{{ with resources.Get "css/muestrario.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}{{ end }}
+{{ if or (eq .Layout "lector") (and .IsPage (eq .Section "articulos")) }}{{ with resources.Get "css/lector.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}{{ end }}
 {{ if eq .Layout "juegos" }}{{ with resources.Get "css/juegos.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}{{ end }}

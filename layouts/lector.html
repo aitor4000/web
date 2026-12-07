@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p class="lead">{{ .Description }}</p>
+<noscript><p>{{ i18n "rsvpNoJS" }}</p></noscript>
+{{ partial "lector.html" (dict "input" true) }}
+<div class="prose">
+  {{ .Content }}
+</div>
+{{ end }}

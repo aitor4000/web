@@ -1,0 +1,83 @@
+{{- /* Lector RSVP. Uso:
+     partial "lector.html" (dict "input" true)               en /lector/, con área de texto
+     partial "lector.html" (dict "from" "article.h-entry")   en un artículo, dentro de un <dialog>
+   Sale con hidden: assets/js/lector.js lo muestra. Sin JavaScript no aparece nada que no funcione.
+   Paletas del visor: el contraste se calcula aquí, en el build, con lum.html. */ -}}
+{{- $pals := slice
+  (dict "id" "web"     "b" "#ffffff" "i" "#0e1d22" "p" "#00626b")
+  (dict "id" "papel"   "b" "#ffffff" "i" "#111111" "p" "#c8102e")
+  (dict "id" "sepia"   "b" "#f4ecd8" "i" "#3b2f1e" "p" "#a31f16")
+  (dict "id" "solar"   "b" "#fdf6e3" "i" "#073642" "p" "#b03a0c")
+  (dict "id" "rosa"    "b" "#ffd6e0" "i" "#1a0a10" "p" "#8a0039")
+  (dict "id" "noche"   "b" "#000000" "i" "#e8e8e8" "p" "#ff6b5e")
+  (dict "id" "grafito" "b" "#1e1e1e" "i" "#d4d4d4" "p" "#4fc3f7")
+  (dict "id" "azul"    "b" "#0d1b2a" "i" "#e0e6ed" "p" "#ffb703")
+  (dict "id" "fosforo" "b" "#0b1a10" "i" "#c8f7d4" "p" "#ffd23f")
+  (dict "id" "alto"    "b" "#000000" "i" "#ffffff" "p" "#ffe600")
+-}}
+{{- $t := dict
+  "play" (i18n "rsvpPlay") "pause" (i18n "rsvpPause")
+  "stagePlay" (i18n "rsvpStagePlay") "stagePause" (i18n "rsvpStagePause")
+  "hintStart" (i18n "rsvpHintStart") "hintPaused" (i18n "rsvpHintPaused")
+  "hintEnd" (i18n "rsvpHintEnd") "hintEmpty" (i18n "rsvpHintEmpty")
+  "pos" (i18n "rsvpPos") "eta" (i18n "rsvpEta") "count" (i18n "rsvpCount") "wpm" (i18n "rsvpWpm")
+-}}
+<div class="rsvp" data-rsvp{{ with .from }} data-from="{{ . }}"{{ end }} hidden>
+  <button type="button" class="rsvp-stage" data-k="stage" aria-label="{{ i18n "rsvpStagePlay" }}">
+    <span class="rsvp-ret" aria-hidden="true"></span>
+    <span class="rsvp-word" data-k="word" aria-hidden="true"><span></span><b>·</b><span></span></span>
+    <span class="rsvp-hint" data-k="hint" aria-hidden="true"></span>
+  </button>
+  <input type="range" class="rsvp-prog" data-k="prog" min="0" max="0" value="0" aria-label="{{ i18n "rsvpProgress" }}">
+  <p class="rsvp-meta"><span data-k="pos"></span><span data-k="eta"></span></p>
+  <div class="rsvp-ctx" data-k="ctx" hidden></div>
+
+  <div class="rsvp-ctl">
+    <button type="button" class="btn-cta" data-k="play">{{ i18n "rsvpPlay" }}</button>
+    <button type="button" class="rsvp-btn" data-k="back">{{ i18n "rsvpBack" }}</button>
+    <button type="button" class="rsvp-btn" data-k="fwd">{{ i18n "rsvpFwd" }}</button>
+    <button type="button" class="rsvp-btn" data-k="restart">{{ i18n "rsvpRestart" }}</button>
+  </div>
+  <div class="rsvp-sliders">
+    <p><label for="rsvp-wpm">{{ i18n "rsvpSpeed" }} <output data-k="wpmO" for="rsvp-wpm">300 {{ i18n "rsvpWpm" }}</output></label>
+      <input type="range" id="rsvp-wpm" data-k="wpm" min="100" max="1000" step="25" value="300"></p>
+    <p><label for="rsvp-fs">{{ i18n "rsvpSize" }} <output data-k="fsO" for="rsvp-fs">44 px</output></label>
+      <input type="range" id="rsvp-fs" data-k="fs" min="24" max="72" step="2" value="44"></p>
+  </div>
+  <p class="rsvp-chk"><input type="checkbox" id="rsvp-smart" data-k="smart" checked> <label for="rsvp-smart">{{ i18n "rsvpSmart" }}</label></p>
+  <p class="rsvp-keys">{{ i18n "rsvpKeys" }}</p>
+
+  {{- if .input }}
+  <div class="rsvp-input">
+    <label for="rsvp-txt">{{ i18n "rsvpTextLabel" }}</label>
+    <textarea id="rsvp-txt" data-k="txt" rows="8" spellcheck="false"></textarea>
+    <div class="rsvp-ctl">
+      <button type="button" class="rsvp-btn" data-k="load">{{ i18n "rsvpLoad" }}</button>
+      <button type="button" class="rsvp-btn" data-k="clear">{{ i18n "rsvpClear" }}</button>
+      <span class="rsvp-count" data-k="count" aria-live="polite"></span>
+    </div>
+  </div>
+  {{- end }}
+
+  <fieldset class="rsvp-pal">
+    <legend>{{ i18n "rsvpColors" }}</legend>
+    <p class="rsvp-pal-note">{{ i18n "rsvpColorsNote" }}</p>
+    <div class="rsvp-sw">
+      {{- range $pals }}
+      {{- $lb := partial "lum.html" .b -}}
+      {{- $li := partial "lum.html" .i -}}
+      {{- $lp := partial "lum.html" .p -}}
+      {{- $ri := div (add (math.Max $lb $li) 0.05) (add (math.Min $lb $li) 0.05) -}}
+      {{- $rp := div (add (math.Max $lb $lp) 0.05) (add (math.Min $lb $lp) 0.05) }}
+      <label class="sw" style="--b:{{ .b | safeCSS }};--i:{{ .i | safeCSS }};--p:{{ .p | safeCSS }}">
+        <input type="radio" name="rsvp-pal" value="{{ .id }}" data-b="{{ .b }}" data-i="{{ .i }}" data-p="{{ .p }}">
+        <span class="sw-demo" aria-hidden="true">le<b>c</b>tura</span>
+        <span class="sw-name">{{ i18n (printf "rsvpPal_%s" .id) }}</span>
+        <span class="sw-cr">{{ i18n "rsvpTextShort" }} {{ lang.FormatNumber 1 $ri }}:1 · {{ i18n "rsvpPivot" }} {{ lang.FormatNumber 1 $rp }}:1</span>
+      </label>
+      {{- end }}
+    </div>
+  </fieldset>
+</div>
+<script type="application/json" id="rsvp-i18n">{{ $t | jsonify | safeJS }}</script>
+{{ with resources.Get "js/lector.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}

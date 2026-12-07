@@ -8,6 +8,7 @@
     {{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}<span>{{ i18n "updated" }} <time class="dt-updated" datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ time.Format ":date_long" .Lastmod }}</time></span>{{ end }}
   </p>
   <p class="lead p-summary">{{ .Description }}</p>
+  <p class="rsvp-launch" hidden><button type="button" class="rsvp-btn" data-rsvp-open>{{ i18n "rsvpOpen" }}</button></p>
   <div class="e-content prose">
     {{ .Content }}
   </div>
@@ -15,4 +16,13 @@
   {{ with .Params.syndication }}<p class="meta">{{ i18n "articleSyndication" }}: {{ range $i, $u := . }}{{ if $i }}, {{ end }}<a class="u-syndication" rel="syndication" href="{{ $u }}">{{ (urls.Parse $u).Host | strings.TrimPrefix "www." }}</a>{{ end }}</p>{{ end }}
 </article>
 {{ with .CurrentSection }}<p><a href="{{ .RelPermalink }}">{{ i18n "articlesAll" }}</a></p>{{ end }}
+{{- /* Lector RSVP sobre el propio artículo. Fuera de .h-entry para no mezclarse con e-content. */}}
+<dialog class="rsvp-dialog" id="rsvp-dialog" aria-labelledby="rsvp-dlg-title">
+  <div class="rsvp-dlg-head">
+    <h2 id="rsvp-dlg-title">{{ i18n "rsvpDialogTitle" }}</h2>
+    <form method="dialog"><button class="rsvp-btn">{{ i18n "rsvpClose" }}</button></form>
+  </div>
+  {{ partial "lector.html" (dict "from" "article.h-entry") }}
+  {{ with site.GetPage "lector" }}<p><a href="{{ .RelPermalink }}">{{ i18n "rsvpOther" }}</a></p>{{ end }}
+</dialog>
 {{ end }}

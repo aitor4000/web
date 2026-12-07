@@ -2,7 +2,7 @@
 
 Memoria técnica pública del proyecto: infraestructura, build, estructura de datos y procedimientos. Basta para reconstruir el sitio o llevarlo a otro host. No contiene credenciales, la dirección de destino del correo, notas personales, datos del equipo local ni razonamiento editorial o comercial; eso vive fuera del repo.
 
-Última actualización: 2026-12-04.
+Última actualización: 2026-12-07.
 
 ## Propósito
 
@@ -173,6 +173,14 @@ Sustituye a la paleta oscura del 2026-11-29. `color-scheme: only light` en `:roo
 ### 2026-12-04: DNSSEC y bloqueo de transferencia
 «Porkbun DNSSEC» activado: Porkbun firma la zona (algoritmo 13, ECDSA P-256 con SHA-256) y publica el DS en el registro de `.com` (etiqueta de clave 2371, resumen SHA-256). Comprobado el mismo día: `dig +short DS aitorrioja.com` devuelve el DS, las respuestas llevan `RRSIG`, dns.google devuelve `AD: true` y RDAP de Verisign muestra `delegationSigned: true` y los estados `client transfer prohibited` y `client delete prohibited`. `scripts/verificar.sh` sin cambios. En redes que interceptan el puerto 53, `dig` puede no mostrar el flag `ad`; la validación se comprueba por DNS sobre HTTPS (`https://dns.google/resolve?name=aitorrioja.com&type=A`).
 
+### 2026-12-07: Lector rápido (RSVP)
+`/lector/` y `/en/reader/`: lector palabra a palabra con punto de fijación, para texto pegado. Cada artículo lleva un botón «Leer en modo rápido» que abre el mismo lector en un `<dialog>` con el texto del artículo (título, entradilla y bloques de `.e-content`).
+- Mejora progresiva: el botón y el lector salen con `hidden` y los muestra `assets/js/lector.js`; sin JavaScript no aparece nada inservible y el contenido no cambia. Script propio servido desde el repo (`minify`, `fingerprint`, `integrity`), solo en `/lector/` y en los artículos. Estilos en `assets/css/lector.css`, incrustados solo en esas páginas.
+- Privacidad: el texto no sale del navegador. `localStorage` guarda solo preferencias (velocidad, tamaño, pausas y paleta); sin cookies.
+- Accesibilidad: atajos de teclado solo con el foco dentro del lector (WCAG 2.1.4); el visor es un `<button>` con `aria-label` y la posición un `range`; al pausar se muestra la frase en curso con cada palabra como botón para volver a ella; la letra pivote se distingue también por peso, y con `forced-colors` por subrayado.
+- Paletas del visor en `layouts/_partials/lector.html`; el contraste de texto y pivote se calcula en el build con `lum.html` y se muestra en cada muestra. El visor admite paletas oscuras aunque la web sea solo modo claro: es un panel, como el de `/juegos/`.
+- Referencia citada en la página: Schotter, Tran y Rayner (2014), *Psychological Science*, doi 10.1177/0956797614531148.
+
 ## Infraestructura
 
 **Registrador y DNS:** Porkbun. Nameservers `curitiba`, `fortaleza`, `maceio` y `salvador`, todos en `.ns.porkbun.com`. Bloqueo de transferencia activo (`clientTransferProhibited` y `clientDeleteProhibited`). DNSSEC firmado por Porkbun, con el DS publicado en `.com`.
@@ -217,7 +225,8 @@ Ningún registro comodín.
 ```
 CONTEXT.md  README.md  REUSE.toml  hugo.toml  .gitignore
 LICENSES/        textos de licencia (REUSE): CC-BY-4.0, CC-BY-NC-4.0, MIT, OFL-1.1
-assets/css/      main.css, incrustada en cada página; juegos.css, solo en /juegos/; muestrario.css, solo en el muestrario
+assets/css/      main.css, incrustada en cada página; juegos.css, solo en /juegos/; lector.css, en /lector/ y en los artículos; muestrario.css, solo en el muestrario
+assets/js/       lector.js (lector RSVP), en /lector/ y en los artículos
 content/es|en/   páginas mínimas por idioma; el contenido sale de data/
 data/            profile, home, experience, education, credentials, milestones, book, games (YAML)
 i18n/            textos de interfaz es y en
