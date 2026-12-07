@@ -19,7 +19,7 @@ Web personal de Aitor Rioja. Sitio estático bilingüe (ES/EN), legible sin Java
 | 4 | Validación: `curl`, schema.org, Rich Results, Lighthouse, prueba con LLM | Hecha el 2026-11-29, salvo la prueba con un LLM con búsqueda, que espera a la indexación |
 | 5 | Google Search Console y Bing Webmaster Tools | Hecha el 2026-11-30 |
 | 6 | Identidad verificable: Bluesky, `rel="me"` recíprocos | Pendiente |
-| R | Rediseño de portada, juegos y Open Graph | En curso (ajuste visual publicado y validado el 2026-12-02; falta la página de caso de Water Wars) |
+| R | Rediseño de portada, juegos y Open Graph | Hecho (ajuste visual validado el 2026-12-02; caso de Water Wars publicado el 2026-12-07) |
 
 ## Registro de decisiones
 
@@ -123,8 +123,8 @@ HTML normal. Google restringió en 2023 los resultados enriquecidos de FAQ a web
 ### 2026-11-29: Coherencia entre salidas
 `<title>` y `og:title` de la portada: nombre y `tagline`. Meta description y `og:description`: `summary`. `Person.description`: `bio`; `Person.disambiguatingDescription`: `disambiguating`. El `@graph` de la portada incluye `Book` y `VideoGameSeries` con los mismos `@id` que `/libro/` y `/juegos/`. `resume.json`: `basics.label` igual a `tagline` y sección `projects` con Water Wars.
 
-### 2026-11-29: Página de caso Water Wars (pendiente)
-URLs reservadas: `/juegos/como-se-hizo/` y `/en/games/how-it-was-made/`. Hasta que se publique, la portada enlaza solo a `/juegos/`.
+### 2026-11-29: Página de caso Water Wars
+URLs reservadas entonces: `/juegos/como-se-hizo/` y `/en/games/how-it-was-made/`. Sustituidas el 2026-12-07 por `/casos/water-wars/` y `/en/cases/water-wars/` (ver «Sección de casos»); las reservadas no llegaron a publicarse y no llevan redirección.
 
 ### 2026-11-29: Implementación de la dirección visual
 `assets/css/main.css` con los tokens de «Panel de planta». Fuentes en `static/fonts/` (19,4 KB), con `LICENSES/OFL-1.1.txt` y anotaciones en `REUSE.toml`. `/juegos/` usa la paleta oscura en los dos modos, como una pantalla dentro de la página. Open Graph: `static/img/og.png` (ES) y `static/img/og-en.png` (EN), 1200x630, cuantizadas a 64 colores, sin EXIF; llevan el manifiesto C2PA que añade la herramienta con la que se generaron. Los idiomas distintos del predeterminado usan `img/og-<idioma>.png`. Favicon: `static/img/favicon.svg`, con color según `prefers-color-scheme`.
@@ -181,6 +181,14 @@ Sustituye a la paleta oscura del 2026-11-29. `color-scheme: only light` en `:roo
 - Paletas del visor en `layouts/_partials/lector.html`; el contraste de texto y pivote se calcula en el build con `lum.html` y se muestra en cada muestra. El visor admite paletas oscuras aunque la web sea solo modo claro: es un panel, como el de `/juegos/`.
 - Referencia citada en la página: Schotter, Tran y Rayner (2014), *Psychological Science*, doi 10.1177/0956797614531148.
 
+### 2026-12-07: Sección de casos
+`/casos/` y `/en/cases/`: proyectos contados de principio a fin. Misma organización que los artículos: una carpeta por caso, con el mismo nombre en `content/es/casos/` y `content/en/casos/`, y la URL de cada idioma sale de `slug`. Plantillas en `layouts/casos/`.
+- JSON-LD: la sección es una `CollectionPage` con `hasPart` hacia cada caso; cada caso es un `Article` (`<url>#case`) con `author` y `publisher` → `#person`, `isPartOf` → la sección, `workTranslation` hacia la otra versión y `about` → el `@id` de la obra que cuenta (`params.about`, ruta relativa al dominio; Water Wars: `/juegos/#water-wars`, el mismo nodo `VideoGameSeries` de `/juegos/` y la portada). Microformatos `h-entry`. Sin RSS.
+- `params.project`: página del sitio que se enlaza como «Proyecto» en la cabecera del caso. `/juegos/` enlaza a su caso cuando existe (`site.GetPage "/casos/water-wars"`).
+- Fechas propias, como los artículos: `date` y `lastmod` alimentan el `Article`, `article:*_time` y el `<lastmod>` del sitemap.
+- `params.casesMin` (2): casos necesarios para que la sección aparezca en el menú (peso 22, antes de «Artículos») y en `llms.txt`. La regla de visibilidad de artículos y casos está en `layouts/_partials/menuvisible.html`, que usan `baseof.html` y `home.llms.txt`. Sin casos, la sección lleva `noindex` y no entra en el sitemap.
+- Lector rápido: los casos llevan el mismo botón y `<dialog>` que los artículos.
+
 ## Infraestructura
 
 **Registrador y DNS:** Porkbun. Nameservers `curitiba`, `fortaleza`, `maceio` y `salvador`, todos en `.ns.porkbun.com`. Bloqueo de transferencia activo (`clientTransferProhibited` y `clientDeleteProhibited`). DNSSEC firmado por Porkbun, con el DS publicado en `.com`.
@@ -225,12 +233,12 @@ Ningún registro comodín.
 ```
 CONTEXT.md  README.md  REUSE.toml  hugo.toml  .gitignore
 LICENSES/        textos de licencia (REUSE): CC-BY-4.0, CC-BY-NC-4.0, MIT, OFL-1.1
-assets/css/      main.css, incrustada en cada página; juegos.css, solo en /juegos/; lector.css, en /lector/ y en los artículos; muestrario.css, solo en el muestrario
-assets/js/       lector.js (lector RSVP), en /lector/ y en los artículos
+assets/css/      main.css, incrustada en cada página; juegos.css, solo en /juegos/; lector.css, en /lector/, los artículos y los casos; muestrario.css, solo en el muestrario
+assets/js/       lector.js (lector RSVP), en /lector/, los artículos y los casos
 content/es|en/   páginas mínimas por idioma; el contenido sale de data/
 data/            profile, home, experience, education, credentials, milestones, book, games (YAML)
 i18n/            textos de interfaz es y en
-layouts/         plantillas y parciales; JSON-LD en _partials/jsonld.html; articulos/ para la sección de artículos
+layouts/         plantillas y parciales; JSON-LD en _partials/jsonld.html; articulos/ y casos/ para esas secciones
 scripts/         verificar.sh
 static/agente-colector/  página de la app agente-colector y su política de privacidad
 static/fonts/    Space Grotesk y Silkscreen en WOFF2 (OFL 1.1)
@@ -250,6 +258,7 @@ Todas salen de `data/` en el build y están en ambos idiomas (las del inglés ba
 | Resumen para modelos (apuesta sin estándar consolidado) | `/llms.txt` |
 | RSS de hitos | `/hitos/index.xml` |
 | Artículos (`BlogPosting`, `h-entry`) y su RSS | `/articulos/`, `/articulos/index.xml` |
+| Casos (`Article` con `about`, `h-entry`) | `/casos/` |
 | Sitemap: índice con un archivo por idioma, con `hreflang` | `/sitemap.xml` |
 | `h-card` y enlaces `rel="me"` | portada |
 | Open Graph | `<head>` |
@@ -283,6 +292,20 @@ date: AAAA-MM-DD
 lastmod: AAAA-MM-DD     # solo si se corrige después
 tags: [etiqueta-1, etiqueta-2]
 syndication: []         # URLs de copias en otras plataformas
+---
+```
+
+**Caso nuevo:** la misma carpeta en los dos idiomas, `content/es/casos/<slug>/index.md` y `content/en/casos/<slug>/index.md`.
+
+```yaml
+---
+title: "..."
+slug: "slug-en-este-idioma"
+description: "Resumen en una o dos frases."   # entradilla, meta description y llms.txt
+date: AAAA-MM-DD
+project: "/juegos"            # página del sitio del proyecto (opcional)
+about: "/juegos/#water-wars"  # @id de la obra que cuenta (opcional)
+tags: [etiqueta-1, etiqueta-2]
 ---
 ```
 

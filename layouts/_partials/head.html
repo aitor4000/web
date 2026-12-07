@@ -12,7 +12,7 @@
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
-{{ if or site.Params.noindex (and (eq .Kind "section") (eq .Section "articulos") (not .RegularPages)) }}<meta name="robots" content="noindex">{{ end }}
+{{ if or site.Params.noindex (and (eq .Kind "section") (in (slice "articulos" "casos") .Section) (not .RegularPages)) }}<meta name="robots" content="noindex">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
 {{ end }}
@@ -24,7 +24,7 @@
 {{ with site.GetPage "hitos" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ i18n "feedTitle" }}" href="{{ .Permalink }}">{{ end }}{{ end }}
 {{ with site.GetPage "articulos" }}{{ if .RegularPages }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ i18n "articlesFeedTitle" }}" href="{{ .Permalink }}">{{ end }}{{ end }}{{ end }}
 <meta property="og:site_name" content="{{ site.Title }}">
-{{ if and .IsPage (eq .Section "articulos") }}<meta property="og:type" content="article">
+{{ if and .IsPage (in (slice "articulos" "casos") .Section) }}<meta property="og:type" content="article">
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
 <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
 {{ else }}<meta property="og:type" content="website">{{ end }}
@@ -44,5 +44,5 @@
 {{ partial "jsonld.html" . }}
 {{ $css := resources.Get "css/main.css" | minify }}<style>{{ $css.Content | safeCSS }}</style>
 {{ if eq .Layout "muestrario" }}{{ with resources.Get "css/muestrario.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}{{ end }}
-{{ if or (eq .Layout "lector") (and .IsPage (eq .Section "articulos")) }}{{ with resources.Get "css/lector.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}{{ end }}
+{{ if or (eq .Layout "lector") (and .IsPage (in (slice "articulos" "casos") .Section)) }}{{ with resources.Get "css/lector.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}{{ end }}
 {{ if eq .Layout "juegos" }}{{ with resources.Get "css/juegos.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}{{ end }}

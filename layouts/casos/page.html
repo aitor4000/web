@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile -}}
+<article class="h-entry article">
+  <h1 class="p-name">{{ .Title }}</h1>
+  <p class="meta">
+    {{ i18n "articleBy" }} <a class="p-author h-card" href="{{ site.Home.Permalink }}">{{ $p.name }}</a>
+    <span>{{ i18n "articlePublished" }} <a class="u-url" href="{{ .Permalink }}"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_long" .Date }}</time></a></span>
+    {{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}<span>{{ i18n "updated" }} <time class="dt-updated" datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ time.Format ":date_long" .Lastmod }}</time></span>{{ end }}
+    {{ with .Params.project }}{{ with site.GetPage . }}<span>{{ i18n "caseProject" }}: <a href="{{ .RelPermalink }}">{{ .Title }}</a></span>{{ end }}{{ end }}
+  </p>
+  <p class="lead p-summary">{{ .Description }}</p>
+  <p class="rsvp-launch" hidden><button type="button" class="rsvp-btn" data-rsvp-open>{{ i18n "rsvpOpen" }}</button></p>
+  <div class="e-content prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ with .CurrentSection }}<p><a href="{{ .RelPermalink }}">{{ i18n "casesAll" }}</a></p>{{ end }}
+{{- /* Lector RSVP sobre el propio caso, igual que en los artículos. */}}
+<dialog class="rsvp-dialog" id="rsvp-dialog" aria-labelledby="rsvp-dlg-title">
+  <div class="rsvp-dlg-head">
+    <h2 id="rsvp-dlg-title">{{ i18n "rsvpDialogTitle" }}</h2>
+    <form method="dialog"><button class="rsvp-btn">{{ i18n "rsvpClose" }}</button></form>
+  </div>
+  {{ partial "lector.html" (dict "from" "article.h-entry") }}
+  {{ with site.GetPage "lector" }}<p><a href="{{ .RelPermalink }}">{{ i18n "rsvpOther" }}</a></p>{{ end }}
+</dialog>
+{{ end }}

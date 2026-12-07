@@ -5,7 +5,8 @@
 {{- $lang := site.Language.Lang -}}
 {{- $mod := partial "lastmod.html" . -}}
 {{- $isArticle := and .IsPage (eq .Section "articulos") -}}
-{{- if $isArticle -}}{{- $mod = .Lastmod.Format "2006-01-02T15:04:05Z07:00" -}}{{- end -}}
+{{- $isCase := and .IsPage (eq .Section "casos") -}}
+{{- if or $isArticle $isCase -}}{{- $mod = .Lastmod.Format "2006-01-02T15:04:05Z07:00" -}}{{- end -}}
 {{- $p := hugo.Data.profile -}}
 
 {{- $person := dict
@@ -194,6 +195,40 @@
   {{- with $tr -}}{{- $art = merge $art (dict "workTranslation" .) -}}{{- end -}}
   {{- $page = merge $page (dict "mainEntity" (dict "@id" $artID)) -}}
   {{- $graph = slice $website $person $page $art -}}
+{{- end -}}
+
+{{- /* Casos: CollectionPage en la portada de la sección y Article en cada caso, con about hacia la obra (params.about) y el autor como #person. */ -}}
+{{- $casesID := "" -}}
+{{- with site.GetPage "casos" -}}{{- $casesID = printf "%s#webpage" .Permalink -}}{{- end -}}
+{{- if and (eq .Kind "section") (eq .Section "casos") -}}
+  {{- $parts := slice -}}
+  {{- range .RegularPages.ByDate.Reverse -}}{{- $parts = $parts | append (dict "@id" (printf "%s#case" .Permalink)) -}}{{- end -}}
+  {{- $page = merge $page (dict "@type" "CollectionPage" "description" .Description) -}}
+  {{- with $parts -}}{{- $page = merge $page (dict "hasPart" .) -}}{{- end -}}
+  {{- $graph = slice $website $person $page -}}
+{{- end -}}
+{{- if $isCase -}}
+  {{- $caseID := printf "%s#case" .Permalink -}}
+  {{- $case := dict
+    "@type" "Article" "@id" $caseID
+    "headline" .Title
+    "description" .Description
+    "url" .Permalink
+    "inLanguage" $lang
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" $mod
+    "author" (dict "@id" $personID)
+    "publisher" (dict "@id" $personID)
+    "license" site.Params.licenseContent
+    "mainEntityOfPage" (dict "@id" (printf "%s#webpage" .Permalink))
+    "isPartOf" (dict "@id" $casesID) -}}
+  {{- with .Params.about -}}{{- $case = merge $case (dict "about" (dict "@id" (printf "%s%s" $base .))) -}}{{- end -}}
+  {{- with .Params.tags -}}{{- $case = merge $case (dict "keywords" (delimit . ", ")) -}}{{- end -}}
+  {{- $tr := slice -}}
+  {{- range .Translations -}}{{- $tr = $tr | append (dict "@id" (printf "%s#case" .Permalink)) -}}{{- end -}}
+  {{- with $tr -}}{{- $case = merge $case (dict "workTranslation" .) -}}{{- end -}}
+  {{- $page = merge $page (dict "mainEntity" (dict "@id" $caseID)) -}}
+  {{- $graph = slice $website $person $page $case -}}
 {{- end -}}
 
 {{- with $bc -}}{{- $graph = $graph | append . -}}{{- end }}

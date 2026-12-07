@@ -22,6 +22,8 @@ disableKinds = ["taxonomy", "term"]
   timelineFrom = "2016-11"
   # Artículos necesarios para que la sección aparezca en el menú y en llms.txt.
   articlesMin = 3
+  # Casos necesarios para que la sección aparezca en el menú y en llms.txt.
+  casesMin = 2
 
 [markup.goldmark.renderer]
   unsafe = false
@@ -51,6 +53,7 @@ disableKinds = ["taxonomy", "term"]
   contentDir = "content/es"
   [languages.es.permalinks.page]
     articulos = "/articulos/:slug/"
+    casos = "/casos/:slug/"
   [[languages.es.menus.main]]
     name = "Trayectoria"
     pageRef = "/cv"
@@ -59,6 +62,11 @@ disableKinds = ["taxonomy", "term"]
     name = "Hitos"
     pageRef = "/hitos"
     weight = 20
+  [[languages.es.menus.main]]
+    name = "Casos"
+    identifier = "casos"
+    pageRef = "/casos"
+    weight = 22
   [[languages.es.menus.main]]
     name = "Artículos"
     identifier = "articulos"
@@ -78,11 +86,13 @@ disableKinds = ["taxonomy", "term"]
   locale = "en-GB"
   weight = 2
   contentDir = "content/en"
-  # Artículos: la carpeta es común a los dos idiomas (enlaza las traducciones); la URL inglesa se traduce aquí.
+  # Artículos y casos: la carpeta es común a los dos idiomas (enlaza las traducciones); la URL inglesa se traduce aquí.
   [languages.en.permalinks.section]
     articulos = "/articles/"
+    casos = "/cases/"
   [languages.en.permalinks.page]
     articulos = "/articles/:slug/"
+    casos = "/cases/:slug/"
   [[languages.en.menus.main]]
     name = "Career"
     pageRef = "/cv"
@@ -91,6 +101,11 @@ disableKinds = ["taxonomy", "term"]
     name = "Milestones"
     pageRef = "/hitos"
     weight = 20
+  [[languages.en.menus.main]]
+    name = "Cases"
+    identifier = "casos"
+    pageRef = "/casos"
+    weight = 22
   [[languages.en.menus.main]]
     name = "Articles"
     identifier = "articulos"

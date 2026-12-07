@@ -29,8 +29,9 @@
 ## {{ if $es }}Secciones{{ else }}Sections{{ end }}
 
 {{ $arts := (where site.RegularPages "Section" "articulos").ByDate.Reverse -}}
+{{ $cases := (where site.RegularPages "Section" "casos").ByDate.Reverse -}}
 {{ range site.Menus.main -}}
-{{ if or (ne .Identifier "articulos") (ge (len $arts) site.Params.articlesMin) -}}
+{{ if partial "menuvisible.html" . -}}
 - [{{ .Name }}]({{ .Page.Permalink }}): {{ .Page.Description }}
 {{ end -}}
 {{ end -}}
@@ -43,6 +44,13 @@
 ## {{ .Title }}
 
 {{ range $arts }}- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}): {{ .Description }}
+{{ end }}
+{{ end -}}
+{{ end }}{{ if ge (len $cases) site.Params.casesMin -}}
+{{ with site.GetPage "casos" -}}
+## {{ .Title }}
+
+{{ range $cases }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
 {{ end }}
 {{ end -}}
 {{ end }}

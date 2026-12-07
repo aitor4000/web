@@ -1,0 +1,4 @@
+{{- /* Una entrada del menú se muestra si su sección no tiene umbral o si ya tiene las páginas mínimas (params.articlesMin, params.casesMin). */ -}}
+{{- $min := dict "articulos" site.Params.articlesMin "casos" site.Params.casesMin -}}
+{{- $need := index $min .Identifier -}}
+{{- return (or (not $need) (ge (len (where site.RegularPages "Section" .Identifier)) $need)) -}}

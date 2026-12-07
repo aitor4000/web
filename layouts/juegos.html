@@ -11,6 +11,7 @@
 <section class="arcade" aria-labelledby="h-series">
   <h2 id="h-series" class="arcade-title">{{ $s.name }}</h2>
   <p class="arcade-intro">{{ partial "tr.html" $s.summary }}</p>
+  {{ with site.GetPage "/casos/water-wars" }}<p class="arcade-intro"><a href="{{ .RelPermalink }}">{{ i18n "gamesCase" }}</a></p>{{ end }}
 
   {{- /* Estantería: el destacado en 16:9 y el resto en portada vertical 2:3. Desplazamiento horizontal con scroll-snap, sin JavaScript. */}}
   <ul class="shelf" aria-label="{{ i18n "gamesShelf" }}">
