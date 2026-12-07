@@ -56,6 +56,15 @@ how:
 proofs:
   title: { es: "Pruebas", en: "Proof" }
   items:
+    - id: simulador
+      label: { es: "10 escenarios", en: "10 scenarios" }
+      title: { es: "Simulador de un filtro autolimpiante", en: "Self-cleaning filter simulator" }
+      text:
+        es: "Simulador web de un filtro autolimpiante de malla recién lanzado, para operarlo como en planta antes de tenerlo: diagrama de proceso, controlador, modelo 3D a escala y diez escenarios de avería. Aitor Rioja lo hizo con Claude en noviembre de 2026, a partir de la ficha técnica y el manual públicos del fabricante."
+        en: "Web simulator of a newly launched self-cleaning screen filter, to operate it as on site before having one: process diagram, controller, scale 3D model and ten fault scenarios. Aitor Rioja built it with Claude in November 2026 from the manufacturer's public data sheet and user guide."
+      link: { page: "/casos/simulador-ekofiber", text: { es: "Cómo se hizo", en: "How it was made" } }
+      more:
+        - { url: "https://ekofiber.netlify.app/", text: { es: "Probar el simulador", en: "Try the simulator" } }
     - id: water-wars
       drop: true
       count: games
@@ -65,6 +74,8 @@ proofs:
         es: "Water Wars es una serie de cuatro juegos de navegador sobre tratamiento de agua: pretratamiento, ultrafiltración, química de membranas y desinfección UV. Aitor Rioja la publicó en julio de 2026 como contenido comercial B2B en LinkedIn."
         en: "Water Wars is a series of four browser games on water treatment: pretreatment, ultrafiltration, membrane chemistry and UV disinfection. Aitor Rioja released it in July 2026 as B2B sales content on LinkedIn."
       link: { page: juegos, text: { es: "Jugar", en: "Play" } }
+      more:
+        - { page: "/casos/water-wars", text: { es: "Cómo se hizo", en: "How it was made" } }
     - id: libro
       count: lessons
       label: { es: "%d lecciones", en: "%d lessons" }

@@ -48,7 +48,9 @@
         <div><p class="px">{{ $label }}</p><h3>{{ partial "tr.html" .title }}</h3></div>
       </div>
       <p>{{ partial "tr.html" .text }}</p>
-      {{ with site.GetPage $it.link.page }}<p><a href="{{ .RelPermalink }}">{{ partial "tr.html" $it.link.text }}</a></p>{{ end }}
+      {{- /* link: enlace principal (página del sitio). more: enlaces secundarios, a una página (page) o externos (url). */}}
+      <p>{{ with site.GetPage $it.link.page }}<a href="{{ .RelPermalink }}">{{ partial "tr.html" $it.link.text }}</a>{{ end }}
+        {{- range $m := $it.more }}{{ $href := $m.url }}{{ with $m.page }}{{ with site.GetPage . }}{{ $href = .RelPermalink }}{{ end }}{{ end }}{{ with $href }} · <a href="{{ . }}">{{ partial "tr.html" $m.text }}</a>{{ end }}{{ end }}</p>
     </li>
     {{- end }}
   </ul>

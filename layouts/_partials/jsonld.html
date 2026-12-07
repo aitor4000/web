@@ -223,12 +223,21 @@
     "mainEntityOfPage" (dict "@id" (printf "%s#webpage" .Permalink))
     "isPartOf" (dict "@id" $casesID) -}}
   {{- with .Params.about -}}{{- $case = merge $case (dict "about" (dict "@id" (printf "%s%s" $base .))) -}}{{- end -}}
+  {{- /* subject: obra alojada fuera del sitio, sin nodo en otra página. Se describe como WebApplication, con su URL como @id (igual en los dos idiomas). */ -}}
+  {{- $app := dict -}}
+  {{- with .Params.subject -}}
+    {{- $app = dict "@type" "WebApplication" "@id" .url "name" .name "url" .url "applicationCategory" "EducationalApplication" "operatingSystem" "Any (web browser)" "isAccessibleForFree" true "author" (dict "@id" $personID) -}}
+    {{- with .language -}}{{- $app = merge $app (dict "inLanguage" .) -}}{{- end -}}
+    {{- with .description -}}{{- $app = merge $app (dict "description" .) -}}{{- end -}}
+    {{- $case = merge $case (dict "about" (dict "@id" .url)) -}}
+  {{- end -}}
   {{- with .Params.tags -}}{{- $case = merge $case (dict "keywords" (delimit . ", ")) -}}{{- end -}}
   {{- $tr := slice -}}
   {{- range .Translations -}}{{- $tr = $tr | append (dict "@id" (printf "%s#case" .Permalink)) -}}{{- end -}}
   {{- with $tr -}}{{- $case = merge $case (dict "workTranslation" .) -}}{{- end -}}
   {{- $page = merge $page (dict "mainEntity" (dict "@id" $caseID)) -}}
   {{- $graph = slice $website $person $page $case -}}
+  {{- with $app -}}{{- $graph = $graph | append . -}}{{- end -}}
 {{- end -}}
 
 {{- with $bc -}}{{- $graph = $graph | append . -}}{{- end }}

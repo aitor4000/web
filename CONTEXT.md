@@ -189,6 +189,12 @@ Sustituye a la paleta oscura del 2026-11-29. `color-scheme: only light` en `:roo
 - `params.casesMin` (2): casos necesarios para que la sección aparezca en el menú (peso 22, antes de «Artículos») y en `llms.txt`. La regla de visibilidad de artículos y casos está en `layouts/_partials/menuvisible.html`, que usan `baseof.html` y `home.llms.txt`. Sin casos, la sección lleva `noindex` y no entra en el sitemap.
 - Lector rápido: los casos llevan el mismo botón y `<dialog>` que los artículos.
 
+### 2026-12-07: Caso del simulador y enlaces secundarios en «Pruebas»
+- Segundo caso: `/casos/simulador-ekofiber/` y `/en/cases/ekofiber-simulator/`. Con dos casos, «Casos» entra en el menú y en `llms.txt`.
+- `params.subject` en un caso (`name`, `url`, `language`, `description`): obra alojada fuera del sitio y sin nodo en otra página. El JSON-LD la describe como `WebApplication` con su URL como `@id` (la misma en los dos idiomas) y `author` → `#person`; el `Article` apunta a ella con `about`.
+- Bloque «Pruebas» de la portada: cada tarjeta admite enlaces secundarios en `more`, a una página del sitio (`page`) o externos (`url`), detrás del enlace principal (`link`). `llms.txt` sigue usando solo `link`.
+- Hito `2026-11-simulador-filtro` en `data/milestones.yaml`, con evidencia en la URL del simulador.
+
 ## Infraestructura
 
 **Registrador y DNS:** Porkbun. Nameservers `curitiba`, `fortaleza`, `maceio` y `salvador`, todos en `.ns.porkbun.com`. Bloqueo de transferencia activo (`clientTransferProhibited` y `clientDeleteProhibited`). DNSSEC firmado por Porkbun, con el DS publicado en `.com`.
@@ -258,7 +264,7 @@ Todas salen de `data/` en el build y están en ambos idiomas (las del inglés ba
 | Resumen para modelos (apuesta sin estándar consolidado) | `/llms.txt` |
 | RSS de hitos | `/hitos/index.xml` |
 | Artículos (`BlogPosting`, `h-entry`) y su RSS | `/articulos/`, `/articulos/index.xml` |
-| Casos (`Article` con `about`, `h-entry`) | `/casos/` |
+| Casos (`Article` con `about`, `h-entry`; `WebApplication` si la obra está fuera del sitio) | `/casos/` |
 | Sitemap: índice con un archivo por idioma, con `hreflang` | `/sitemap.xml` |
 | `h-card` y enlaces `rel="me"` | portada |
 | Open Graph | `<head>` |
@@ -304,7 +310,12 @@ slug: "slug-en-este-idioma"
 description: "Resumen en una o dos frases."   # entradilla, meta description y llms.txt
 date: AAAA-MM-DD
 project: "/juegos"            # página del sitio del proyecto (opcional)
-about: "/juegos/#water-wars"  # @id de la obra que cuenta (opcional)
+about: "/juegos/#water-wars"  # @id de un nodo del sitio sobre la obra que cuenta (opcional)
+subject:                      # o bien la obra, si está fuera del sitio (opcional): genera un WebApplication
+  name: "..."
+  url: "https://..."
+  language: "en"
+  description: "..."
 tags: [etiqueta-1, etiqueta-2]
 ---
 ```

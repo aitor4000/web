@@ -23,3 +23,14 @@
     en: "Four browser games on pretreatment, ultrafiltration, membrane chemistry and UV disinfection, used as B2B sales content on LinkedIn. Game design, scripting and iteration by Aitor Rioja; code generated with Claude. Episodes: Pretreatment (waterwarspretreatment.netlify.app), UF Under Siege (waterwarsuf.netlify.app), Chemical Quest (waterwarschemical.netlify.app) and UV Strike (waterwarsuvstrike.netlify.app)."
   evidence: https://waterwarspretreatment.netlify.app/
   tags: [claude, ai-assisted-development, sales-enablement, gamification, water-treatment]
+- id: 2026-11-simulador-filtro
+  date: "2026-11"
+  type: project
+  title:
+    es: "Simulador de operación de un filtro autolimpiante"
+    en: "Operator simulator for a self-cleaning filter"
+  summary:
+    es: "Simulador web de un filtro autolimpiante de malla recién lanzado: diagrama de proceso, controlador de lavado, modelo 3D a escala, diez escenarios de avería y mantenimiento guiado, a partir de la ficha técnica y el manual públicos del fabricante. Diseño e iteración propios; código generado con Claude."
+    en: "Web simulator of a newly launched self-cleaning screen filter: process diagram, backwash controller, scale 3D model, ten fault scenarios and guided maintenance, based on the manufacturer's public data sheet and user guide. Design and iteration by Aitor Rioja; code generated with Claude."
+  evidence: https://ekofiber.netlify.app/
+  tags: [claude, ai-assisted-development, sales-enablement, simulation, water-treatment]
