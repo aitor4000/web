@@ -74,6 +74,16 @@ check_http() {
   [ "$r" = "301 ${CANON}" ] && ok "HTTP redirige con 301 a HTTPS" || ko "HTTP a HTTPS: '${r}' (¿Enforce HTTPS activado?)"
 
   curl -sS --max-time 20 "$CANON" | grep -q 'Aitor Rioja</h1>' && ok "el contenido se lee sin JavaScript" || ko "no aparece el h1 esperado"
+
+  # Salidas para agentes (CONTEXT.md, «Capa para agentes»).
+  local f
+  for f in api/v1/index.json api/v1/profile.json api/v1/milestones.json api/v1/book.json api/v1/publications.json resume.json; do
+    r=$(curl -sS -o /dev/null --max-time 20 -w '%{http_code} %{content_type}' "${CANON}${f}" 2>&1)
+    case "$r" in "200 application/json"*) ok "/${f}: 200 JSON" ;; *) ko "/${f}: '${r}'" ;; esac
+  done
+  r=$(curl -sS -o /dev/null --max-time 20 -w '%{http_code} %{content_type}' "${CANON}llms.txt" 2>&1)
+  case "$r" in "200 text/plain"*) ok "/llms.txt: 200 text/plain" ;; *) ko "/llms.txt: '${r}'" ;; esac
+  curl -sS --max-time 20 "${CANON}robots.txt" | grep -q '^Content-Signal: ' && ok "robots.txt declara Content-Signal" || ko "robots.txt sin Content-Signal"
 }
 
 case "$modo" in

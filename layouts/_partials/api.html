@@ -1,0 +1,108 @@
+{{- /* Publica /api/v1/*.json desde data/. Se llama solo desde la portada del idioma por defecto,
+       para que no haya copia bajo /en/. Los textos van como mapas {es, en}, igual que en data/.
+       La forma de cada archivo es la que devolvería un servidor MCP en structuredContent. */ -}}
+{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+{{- $api := printf "%s/api/v1" $base -}}
+{{- $personID := printf "%s/#person" $base -}}
+{{- $mod := partial "lastmod.html" . -}}
+{{- $p := hugo.Data.profile -}}
+{{- $bk := hugo.Data.book -}}
+{{- $fmt := dict "indent" "  " -}}
+
+{{- /* profile.json: identidad, solo lo que ya muestra el HTML (ciudad, sin dirección ni teléfono). */ -}}
+{{- $sameAs := slice -}}
+{{- range $p.links -}}{{- if .same_as -}}{{- $sameAs = $sameAs | append .url -}}{{- end -}}{{- end -}}
+{{- $langs := slice -}}
+{{- range $p.languages -}}{{- $langs = $langs | append .code -}}{{- end -}}
+{{- $profile := dict
+  "id" $personID
+  "name" $p.name "givenName" $p.givenName "familyName" $p.familyName
+  "url" (printf "%s/" $base)
+  "location" (dict "city" $p.location.city "countryCode" $p.location.country)
+  "tagline" $p.tagline
+  "headline" $p.headline
+  "summary" $p.summary
+  "bio" $p.bio
+  "disambiguating" $p.disambiguating
+  "knowsAbout" $p.knowsAbout
+  "knowsLanguage" $langs
+  "sameAs" $sameAs
+  "contact" (dict "email" $p.email)
+  "pages" (partial "api-urls.html" site.Home)
+  "dateModified" $mod -}}
+{{- (resources.FromString "api/v1/profile.json" ($profile | jsonify $fmt)).Publish -}}
+
+{{- /* milestones.json: el esquema de data/milestones.yaml, del más reciente al más antiguo, con la URL de su ancla. */ -}}
+{{- $hitos := site.GetPage "hitos" -}}
+{{- $items := slice -}}
+{{- range sort hugo.Data.milestones "date" "desc" -}}
+  {{- $id := .id -}}
+  {{- $urls := dict -}}
+  {{- range $lang, $u := partial "api-urls.html" $hitos -}}{{- $urls = merge $urls (dict $lang (printf "%s#%s" $u $id)) -}}{{- end -}}
+  {{- $it := dict "id" .id "date" (printf "%v" .date) "type" .type "title" .title "summary" .summary "url" $urls -}}
+  {{- with .evidence -}}{{- $it = merge $it (dict "evidence" .) -}}{{- end -}}
+  {{- with .tags -}}{{- $it = merge $it (dict "tags" .) -}}{{- end -}}
+  {{- $items = $items | append $it -}}
+{{- end -}}
+{{- $milestones := dict "total" (len $items) "items" $items "dateModified" $mod -}}
+{{- (resources.FromString "api/v1/milestones.json" ($milestones | jsonify $fmt)).Publish -}}
+
+{{- /* book.json: metadatos y formatos descargables; el binario no se incluye. */ -}}
+{{- $formats := slice -}}
+{{- range $bk.formats -}}
+  {{- $formats = $formats | append (dict "format" .format "encodingFormat" .mime "url" (printf "%s%s" $base .url) "sizeBytes" .size_bytes) -}}
+{{- end -}}
+{{- $book := dict
+  "id" (printf "%s/libro/#book" $base)
+  "title" $bk.title
+  "subtitle" $bk.subtitle
+  "author" $personID
+  "inLanguage" $bk.language
+  "version" $bk.version
+  "datePublished" (printf "%v" $bk.date_published)
+  "dateModified" (printf "%v" $bk.date_modified)
+  "numberOfPages" $bk.pages
+  "isAccessibleForFree" $bk.free
+  "license" $bk.license
+  "synopsis" $bk.synopsis
+  "lessons" $bk.lessons
+  "formats" $formats
+  "pages" (partial "api-urls.html" (site.GetPage "libro")) -}}
+{{- (resources.FromString "api/v1/book.json" ($book | jsonify $fmt)).Publish -}}
+
+{{- /* publications.json: casos y artículos publicados, con título, descripción y URL por idioma. */ -}}
+{{- $pubs := slice -}}
+{{- range $sec := slice "casos" "articulos" -}}
+  {{- range (where site.RegularPages "Section" $sec).ByDate.Reverse -}}
+    {{- $titles := dict -}}{{- $descs := dict -}}
+    {{- range .AllTranslations -}}
+      {{- $titles = merge $titles (dict .Language.Lang .Title) -}}
+      {{- $descs = merge $descs (dict .Language.Lang .Description) -}}
+    {{- end -}}
+    {{- $pubs = $pubs | append (dict
+      "type" (cond (eq $sec "casos") "case" "article")
+      "title" $titles
+      "description" $descs
+      "url" (partial "api-urls.html" .)
+      "datePublished" (.Date.Format "2006-01-02")
+      "dateModified" (.Lastmod.Format "2006-01-02")) -}}
+  {{- end -}}
+{{- end -}}
+{{- $publications := dict "total" (len $pubs) "items" $pubs "dateModified" $mod -}}
+{{- (resources.FromString "api/v1/publications.json" ($publications | jsonify $fmt)).Publish -}}
+
+{{- /* index.json: catálogo de los endpoints anteriores y de las demás salidas para máquinas. */ -}}
+{{- $ep := slice
+  (dict "id" "profile" "url" (printf "%s/profile.json" $api) "description" (dict "es" "Identidad, resumen, desambiguación, áreas de conocimiento y perfiles." "en" "Identity, summary, disambiguation, areas of knowledge and profiles."))
+  (dict "id" "milestones" "url" (printf "%s/milestones.json" $api) "description" (dict "es" "Hitos fechados, cada uno con su URL de evidencia." "en" "Dated milestones, each with its evidence URL."))
+  (dict "id" "book" "url" (printf "%s/book.json" $api) "description" (dict "es" "Metadatos, licencia y descarga del libro." "en" "Book metadata, licence and download."))
+  (dict "id" "publications" "url" (printf "%s/publications.json" $api) "description" (dict "es" "Casos y artículos publicados." "en" "Published cases and articles."))
+  (dict "id" "resume" "url" (printf "%s/resume.json" $base) "format" "https://jsonresume.org/schema" "description" (dict "es" "Trayectoria en JSON Resume." "en" "Career in JSON Resume format."))
+  (dict "id" "llms" "url" (printf "%s/llms.txt" $base) "description" (dict "es" "Resumen del sitio para modelos de lenguaje." "en" "Site summary for language models.")) -}}
+{{- $index := dict
+  "version" "1"
+  "about" $personID
+  "license" site.Params.licenseContent
+  "endpoints" $ep
+  "dateModified" $mod -}}
+{{- (resources.FromString "api/v1/index.json" ($index | jsonify $fmt)).Publish -}}

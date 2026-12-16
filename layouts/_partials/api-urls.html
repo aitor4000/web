@@ -1,0 +1,4 @@
+{{- /* Devuelve un mapa {idioma: URL canónica} con todas las traducciones de una página. */ -}}
+{{- $urls := dict -}}
+{{- range .AllTranslations -}}{{- $urls = merge $urls (dict .Language.Lang .Permalink) -}}{{- end -}}
+{{- return $urls -}}

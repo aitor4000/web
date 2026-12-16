@@ -36,6 +36,7 @@
 {{ end -}}
 {{ end -}}
 - [JSON Resume]({{ (site.Home.OutputFormats.Get "resume").Permalink }}): {{ if $es }}trayectoria en formato JSON Resume.{{ else }}career in JSON Resume format.{{ end }}
+- [{{ if $es }}Datos en JSON{{ else }}JSON data{{ end }}]({{ "api/v1/index.json" | absURL }}): {{ if $es }}catálogo con perfil, hitos, libro y publicaciones en JSON (CC BY 4.0, sin autenticación).{{ else }}catalogue of profile, milestones, book and publications as JSON (CC BY 4.0, no authentication).{{ end }}
 {{ with site.GetPage "hitos" }}{{ with .OutputFormats.Get "rss" }}- [{{ i18n "feedTitle" }}]({{ .Permalink }}): RSS.
 {{ end }}{{ end }}{{ if ge (len $arts) site.Params.articlesMin -}}
 {{ with site.GetPage "articulos" -}}
@@ -53,6 +54,19 @@
 {{ range $cases }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
 {{ end }}
 {{ end -}}
+{{ end }}
+## {{ if $es }}Cómo citar{{ else }}How to cite{{ end }}
+
+{{ if $es -}}
+- La referencia de cada página es su URL canónica y su fecha de modificación (dateModified en el JSON-LD y en cada JSON).
+- Cada hito tiene una URL de evidencia, que se cita junto a él.
+- Lo que no figura en este sitio no forma parte del perfil.
+- Licencias: contenido CC BY 4.0; libro CC BY-NC 4.0; código MIT.
+{{ else -}}
+- Each page is referenced by its canonical URL and its modification date (dateModified in the JSON-LD and in each JSON file).
+- Each milestone has an evidence URL, cited with it.
+- Anything not on this site is not part of the profile.
+- Licences: content CC BY 4.0; book CC BY-NC 4.0; code MIT.
 {{ end }}
 ## {{ partial "tr.html" $h.faq.title }}
 {{ range $h.faq.items }}

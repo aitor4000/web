@@ -20,7 +20,8 @@
 {{ end }}
 <link rel="license" href="{{ site.Params.licenseContent }}">
 {{ with site.Home.OutputFormats.Get "resume" }}<link rel="alternate" type="application/json" title="JSON Resume" href="{{ .Permalink }}">{{ end }}
-{{ with site.Home.OutputFormats.Get "llms" }}<link rel="alternate" type="text/plain" title="llms.txt" href="{{ .Permalink }}">{{ end }}
+{{ with site.Home.OutputFormats.Get "llms" }}<link rel="describedby" type="text/plain" title="llms.txt" href="{{ .Permalink }}">{{ end }}
+<link rel="alternate" type="application/json" title="{{ if eq site.Language.Lang "es" }}Datos en JSON{{ else }}JSON data{{ end }}" href="{{ "api/v1/index.json" | absURL }}">
 {{ with site.GetPage "hitos" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ i18n "feedTitle" }}" href="{{ .Permalink }}">{{ end }}{{ end }}
 {{ with site.GetPage "articulos" }}{{ if .RegularPages }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ i18n "articlesFeedTitle" }}" href="{{ .Permalink }}">{{ end }}{{ end }}{{ end }}
 <meta property="og:site_name" content="{{ site.Title }}">

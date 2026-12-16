@@ -2,7 +2,7 @@
 
 Memoria técnica pública del proyecto: infraestructura, build, estructura de datos y procedimientos. Basta para reconstruir el sitio o llevarlo a otro host. No contiene credenciales, la dirección de destino del correo, notas personales, datos del equipo local ni razonamiento editorial o comercial; eso vive fuera del repo.
 
-Última actualización: 2026-12-07.
+Última actualización: 2026-12-16.
 
 ## Propósito
 
@@ -195,6 +195,15 @@ Sustituye a la paleta oscura del 2026-11-29. `color-scheme: only light` en `:roo
 - Bloque «Pruebas» de la portada: cada tarjeta admite enlaces secundarios en `more`, a una página del sitio (`page`) o externos (`url`), detrás del enlace principal (`link`). `llms.txt` sigue usando solo `link`.
 - Hito `2026-11-simulador-filtro` en `data/milestones.yaml`, con evidencia en la URL del simulador.
 
+### 2026-12-16: Capa para agentes (fase A)
+Salidas estáticas para agentes, generadas desde `data/` sin cambiar el contenido visible:
+- `/api/v1/` con `index.json` (catálogo), `profile.json`, `milestones.json`, `book.json` y `publications.json` (casos y artículos). Los publica `layouts/_partials/api.html` con `resources.FromString` y `.Publish`, llamado solo desde la portada del idioma por defecto para que no haya copia bajo `/en/`. Textos como mapas `{es, en}`; URL por idioma con `layouts/_partials/api-urls.html`. Solo datos que ya muestra el HTML: ciudad, sin dirección ni teléfono. Su forma es la que devolvería un servidor MCP en `structuredContent`, si algún día se monta.
+- `llms.txt` (ES y EN): enlace al catálogo JSON y sección «Cómo citar» / «How to cite» (URL canónica, fecha de modificación, evidencia de cada hito, licencias). Sin instrucciones dirigidas a asistentes.
+- `<head>`: `llms.txt` pasa de `rel="alternate"` a `rel="describedby"`; se añade `rel="alternate" type="application/json"` hacia `/api/v1/index.json`.
+- `robots.txt`: `Content-Signal: search=yes, ai-input=yes` (propuesta de Cloudflare, cumplimiento voluntario). `ai-train` sin declarar, pendiente de decisión.
+- Sin `/.well-known/ard.json`, tarjeta MCP ni `/.well-known/api-catalog`: no hay servidor MCP que anunciar, y GitHub Pages no permite fijar el `Content-Type` de un archivo sin extensión.
+- `scripts/verificar.sh` comprueba los JSON (200, `application/json`), `llms.txt` y la línea `Content-Signal`.
+
 ## Infraestructura
 
 **Registrador y DNS:** Porkbun. Nameservers `curitiba`, `fortaleza`, `maceio` y `salvador`, todos en `.ns.porkbun.com`. Bloqueo de transferencia activo (`clientTransferProhibited` y `clientDeleteProhibited`). DNSSEC firmado por Porkbun, con el DS publicado en `.com`.
@@ -244,7 +253,7 @@ assets/js/       lector.js (lector RSVP), en /lector/, los artículos y los caso
 content/es|en/   páginas mínimas por idioma; el contenido sale de data/
 data/            profile, home, experience, education, credentials, milestones, book, games (YAML)
 i18n/            textos de interfaz es y en
-layouts/         plantillas y parciales; JSON-LD en _partials/jsonld.html; articulos/ y casos/ para esas secciones
+layouts/         plantillas y parciales; JSON-LD en _partials/jsonld.html; /api/v1/ en _partials/api.html; articulos/ y casos/ para esas secciones
 scripts/         verificar.sh
 static/agente-colector/  página de la app agente-colector y su política de privacidad
 static/fonts/    Space Grotesk y Silkscreen en WOFF2 (OFL 1.1)
@@ -261,6 +270,7 @@ Todas salen de `data/` en el build y están en ambos idiomas (las del inglés ba
 | HTML semántico: perfil, CV, hitos, libro, juegos | `/`, `/cv/`, `/hitos/`, `/libro/`, `/juegos/` |
 | JSON-LD (`@graph` con `WebSite`, `Person`, `ProfilePage` o `WebPage`; `Book` y `VideoGameSeries` también en la portada) | en el `<head>` de cada página |
 | JSON Resume | `/resume.json` |
+| Datos en JSON (perfil, hitos, libro, publicaciones), solo en la raíz | `/api/v1/index.json` y enlazados |
 | Resumen para modelos (apuesta sin estándar consolidado) | `/llms.txt` |
 | RSS de hitos | `/hitos/index.xml` |
 | Artículos (`BlogPosting`, `h-entry`) y su RSS | `/articulos/`, `/articulos/index.xml` |
